@@ -5,6 +5,7 @@ import { can, type Access } from "@/lib/permissions";
 import { approvalsModule, approvalsQueueModule } from "./approvals/manifest";
 import { coreModules } from "./core/manifest";
 import { invoicingModule } from "./invoicing/manifest";
+import { metaAdsModule, metaAdsToolModule } from "./meta-ads/manifest";
 import { portalModule } from "./portal/manifest";
 import { reportingModule } from "./reporting/manifest";
 import { tasksModule } from "./tasks/manifest";
@@ -13,6 +14,8 @@ import type { ModuleManifest, ResolvedModule } from "./types";
 
 export const MODULES: ModuleManifest[] = [
   ...coreModules,
+  metaAdsModule,
+  metaAdsToolModule,
   approvalsModule,
   approvalsQueueModule,
   reportingModule,

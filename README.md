@@ -83,6 +83,7 @@ modules/
   types.ts                  ModuleManifest
   core/                     manifests, service (business logic), actions, validation
   approvals/                schema, service, actions, validation, manifests
+  meta-ads/                 Meta ad approvals: schema, service, actions, meta.ts (pure preview/export logic)
   reporting/ portal/ tasks/ invoicing/   planned (nav stubs)
 lib/
   db/                       schema, connection, withAccess (scoping), migration runner
@@ -138,6 +139,27 @@ draft ──send──▶ pending ──client decides──▶ approved | chang
 Files are private. The app hands out short-lived signed URLs only after its own access checks.
 Locally they're stored in `./.storage` and served by `app/api/files` with HMAC-signed URLs.
 
+### Meta ad approvals
+
+A port of Boldly's standalone "Ad Review" tool, now native to Boldly OS (`/c/<client>/meta-ads`,
+and every client's reviews at `/tools/meta-ads`).
+
+- **Editor (Boldly):** a review has a title, Page name, logo, client message and any number of
+  **variants**. Each variant has a creative (image/video, dimensions auto-detected), primary text,
+  headline, description, CTA, display link, destination URL, a note and a status. Edits autosave.
+- **Live previews:** Facebook feed, Instagram feed and Stories/Reels (with safe-zone overlay),
+  chosen from the creative's aspect ratio, with "See more" truncation.
+- **Checks:** character counts and warnings for length, ALL-CAPS, "!!", personal-attribute copy,
+  resolution, aspect ratio and Stories length.
+- **Publish for client:** freezes a snapshot. Clients only ever read the snapshot, so later edits
+  stay private until you publish again. Client users are notified.
+- **Client sign-off:** clients approve or request changes per variant (note required for changes);
+  Boldly can record decisions on a contact's behalf from "Published version". Boldly is notified.
+- **Export to Meta:** a .zip of creatives plus an Ads Manager bulk-import CSV (campaign / ad set /
+  Page ID, UTM tags, per-variant destinations, optionally approved-only), built in the browser.
+
+The older **Approvals** module still handles video clips/reels (and simple one-off Meta ads).
+
 ### Roles
 
 | Permission | Admin | Team | Client user |
@@ -157,6 +179,7 @@ Defined in `lib/permissions/index.ts`.
 
 - **Phase 1 — Core shell:** done.
 - **Phase 2 — Approvals:** done.
+- **Meta ad approvals** (ported from the standalone Ad Review tool): done.
 - **Phase 3 — Client portal:** next (client invitations, email sign-in links, portal-only layout).
 - Reporting, Tasks, Invoicing: nav stubs only.
 

@@ -11,11 +11,13 @@ import {
 } from "@/lib/db/schema";
 import { rowsOf, type Db } from "@/lib/db/types";
 import { seedApprovals } from "./approvals";
+import { seedMetaAds } from "./meta-ads";
 import { DEMO_IDS, demoActivity, demoClients, demoUsers } from "./data";
 
 export async function seedDemo(db: Db): Promise<{ inserted: boolean; approvals: boolean }> {
   const core = await seedCore(db);
   const approvals = (await seedApprovals(db)).inserted;
+  await seedMetaAds(db);
   return { inserted: core.inserted, approvals };
 }
 
