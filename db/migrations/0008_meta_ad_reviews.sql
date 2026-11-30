@@ -125,3 +125,12 @@ create policy ad_review_decisions_insert on ad_review_decisions for insert
     and app.can_access_client(client_id)
     and app.variant_is_published(review_id, variant_id)
   );
+
+-- Data API lockdown (see 0005): new tables get no anon/authenticated access.
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then
+    execute 'revoke all on ad_reviews, ad_review_variants, ad_review_decisions from anon, authenticated';
+  end if;
+end
+$$;
