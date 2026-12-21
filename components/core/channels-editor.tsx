@@ -38,10 +38,10 @@ export function ChannelsEditor({
         {channels.map((ch) => (
           <li key={ch.id} className="flex items-center justify-between gap-4 px-4 py-3">
             <div className="min-w-0">
-              <p className="text-sm font-medium text-brand-ink">
+              <p className="text-sm font-medium text-foreground">
                 {CHANNEL_LABELS[ch.channel]} {ch.label && <span className="font-normal text-muted-foreground">· {ch.label}</span>}
               </p>
-              <p className="font-mono text-xs text-brand-sea">{ch.externalAccountId}</p>
+              <p className="font-mono text-xs text-primary">{ch.externalAccountId}</p>
             </div>
             <ActionButton
               variant="ghost"

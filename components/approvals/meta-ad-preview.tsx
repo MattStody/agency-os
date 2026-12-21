@@ -25,7 +25,7 @@ export function MetaAdPreview({ pageName, copy, assets }: { pageName: string; co
   return (
     <div className="mx-auto w-full max-w-[440px] overflow-hidden rounded-xl border bg-white text-[14px] text-[#1c1e21] shadow-sm">
       <div className="flex items-center gap-2.5 px-3.5 pt-3">
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-ink text-xs font-semibold text-brand-mint">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-xs font-semibold text-white">
           {initials}
         </span>
         <div className="min-w-0 flex-1 leading-tight">

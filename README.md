@@ -196,6 +196,6 @@ Defined in `lib/permissions/index.ts`.
 - **Phase 3 — Client portal:** done (email sign-in links, client invitations, client home).
 - Reporting, Tasks, Invoicing: nav stubs only.
 
-Branding uses the palette/fonts from the Boldly site (Newsreader + Inter; deep teal `#012F37`,
-mint `#A9E0D6`, periwinkle `#7F9BF2`, lavender `#C7C0F6`, off-white `#F3F1EA`). The wordmark in
+The UI is minimal and flat (Meta-style): Inter only, light-gray page `#F0F2F5`, white sidebar and
+cards, gray secondary buttons, and Boldly teal `#0F4A54` as the single accent. The wordmark in
 `components/brand/logo.tsx` is a placeholder until the official logo file is added.

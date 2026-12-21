@@ -56,11 +56,11 @@ export default async function PortalAdminPage() {
                 {people.map((p) => (
                   <TR key={`${p.userId}:${p.clientId}`}>
                     <TD>
-                      <p className="font-medium text-brand-ink">{p.name ?? p.email}</p>
+                      <p className="font-medium text-foreground">{p.name ?? p.email}</p>
                       <p className="text-xs text-muted-foreground">{[p.title, p.name ? p.email : null].filter(Boolean).join(" · ")}</p>
                     </TD>
                     <TD>
-                      <Link href={`/c/${p.clientSlug}`} className="text-brand-sea hover:underline">
+                      <Link href={`/c/${p.clientSlug}`} className="text-primary hover:underline">
                         {p.clientName}
                       </Link>
                     </TD>

@@ -2,29 +2,29 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Boldly OS theme. Brand palette from the Boldly site (see tailwind.config.ts → colors.brand). */
+/* Boldly OS theme: minimal, flat, sans-serif. Neutral grays with Boldly teal as the single accent. */
 @layer base {
   :root {
-    --background: 47 27% 94%;          /* #F3F1EA off-white */
-    --foreground: 180 51% 11%;         /* #0E2B2B */
+    --background: 216 20% 95%;         /* #F0F2F5 page */
+    --foreground: 216 8% 12%;          /* #1C1E21 text */
     --card: 0 0% 100%;
-    --card-foreground: 180 51% 11%;
+    --card-foreground: 216 8% 12%;
     --popover: 0 0% 100%;
-    --popover-foreground: 180 51% 11%;
-    --primary: 189 96% 11%;            /* #012F37 */
-    --primary-foreground: 47 27% 96%;
-    --secondary: 170 25% 92%;
-    --secondary-foreground: 189 96% 11%;
-    --muted: 47 20% 90%;
-    --muted-foreground: 174 9% 41%;
-    --accent: 169 47% 90%;             /* mint, light */
-    --accent-foreground: 189 96% 11%;
-    --destructive: 8 59% 45%;
+    --popover-foreground: 216 8% 12%;
+    --primary: 189 70% 19%;            /* #0F4A54 Boldly teal */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 223 15% 91%;          /* #E4E6EB gray button */
+    --secondary-foreground: 216 8% 12%;
+    --muted: 216 20% 95%;
+    --muted-foreground: 220 3% 41%;    /* #65676B */
+    --accent: 170 32% 93%;             /* light teal tint */
+    --accent-foreground: 189 70% 19%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 100%;
-    --border: 44 21% 86%;
-    --input: 44 21% 82%;
-    --ring: 225 82% 72%;               /* periwinkle */
-    --radius: 0.625rem;
+    --border: 220 9% 89%;              /* #DADDE1-ish */
+    --input: 220 7% 82%;               /* #CED0D4 */
+    --ring: 177 41% 28%;               /* sea */
+    --radius: 0.5rem;
   }
 }
 
@@ -36,6 +36,6 @@
     @apply bg-background font-sans text-foreground antialiased;
   }
   h1, h2, h3 {
-    @apply font-serif tracking-tight;
+    @apply tracking-tight;
   }
 }

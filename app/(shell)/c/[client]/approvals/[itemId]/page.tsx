@@ -61,7 +61,7 @@ export default async function ApprovalItemPage({
     <PlayerProvider initialTime={searchParams.t ? Number(searchParams.t) : undefined}>
       <Link
         href={`/c/${client.slug}/approvals`}
-        className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-brand-ink"
+        className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" /> Clip approvals
       </Link>
@@ -72,7 +72,7 @@ export default async function ApprovalItemPage({
             <TypeLabel type={item.type} />
             <span className="text-xs text-muted-foreground">Version {current.versionNo}</span>
           </div>
-          <h1 className="text-[30px] font-medium leading-tight text-brand-ink">{item.title}</h1>
+          <h1 className="text-2xl font-bold leading-tight text-foreground">{item.title}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
             <ApprovalStatusBadge status={item.status} clientView={!internal} />
             <span className="text-muted-foreground">
@@ -116,7 +116,7 @@ export default async function ApprovalItemPage({
                   href={v.id === current.id ? "?" : `?v=${v.versionNo}`}
                   className={cn(
                     "rounded-full border px-3 py-1 text-xs transition",
-                    v.id === shown.id ? "border-brand-ink bg-brand-ink text-brand-paper" : "bg-white hover:border-brand-sage"
+                    v.id === shown.id ? "border-primary bg-primary text-white" : "bg-white hover:border-input"
                   )}
                 >
                   v{v.versionNo}
@@ -136,7 +136,7 @@ export default async function ApprovalItemPage({
             </p>
           )}
 
-          <div className="rounded-2xl bg-[#E9E6DC] px-4 py-8 sm:px-8">
+          <div className="rounded-2xl bg-[#E4E6EB] px-4 py-8 sm:px-8">
             {item.type === "meta_ad" ? (
               <MetaAdPreview pageName={client.name} copy={shown.copy} assets={shown.assets} />
             ) : (
@@ -236,7 +236,7 @@ export default async function ApprovalItemPage({
 
 function StatusCard({ children }: { children: React.ReactNode }) {
   return (
-    <Card className="border-brand-ink/15">
+    <Card className="border-primary/15">
       <CardContent className="space-y-4 pt-6">{children}</CardContent>
     </Card>
   );
@@ -246,8 +246,8 @@ function LatestDecision({ d }: { d?: { userName: string | null; onBehalfOf: stri
   if (!d) return null;
   const who = d.onBehalfOf ?? d.userName ?? "Client";
   return (
-    <div className="rounded-md bg-brand-paper px-3 py-2.5 text-sm">
-      <p className="font-medium text-brand-ink">{who}</p>
+    <div className="rounded-md bg-muted px-3 py-2.5 text-sm">
+      <p className="font-medium text-foreground">{who}</p>
       {d.note && <p className="mt-0.5 whitespace-pre-line text-muted-foreground">{d.note}</p>}
       <p className="mt-1 text-xs text-muted-foreground">
         {new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", dateStyle: "medium", timeStyle: "short" }).format(d.createdAt)}

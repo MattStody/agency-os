@@ -33,15 +33,15 @@ export default async function NotificationsPage() {
             <Link
               key={n.id}
               href={`/notifications/${n.id}`}
-              className={cn("flex gap-3 px-5 py-4 transition hover:bg-brand-paper/50", !n.readAt && "bg-brand-periwinkle/[0.06]")}
+              className={cn("flex gap-3 px-5 py-4 transition hover:bg-muted/60", !n.readAt && "bg-primary/[0.06]")}
             >
-              <span className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", n.readAt ? "bg-transparent" : "bg-brand-periwinkle")} />
+              <span className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", n.readAt ? "bg-transparent" : "bg-primary")} />
               <span className="min-w-0 flex-1">
-                <span className={cn("block text-sm", !n.readAt && "font-medium text-brand-ink")}>{n.title}</span>
+                <span className={cn("block text-sm", !n.readAt && "font-medium text-foreground")}>{n.title}</span>
                 {n.body && <span className="mt-0.5 line-clamp-2 block text-sm text-muted-foreground">{n.body}</span>}
                 <span className="mt-1 block text-xs text-muted-foreground">{when.format(n.createdAt)}</span>
               </span>
-              <Bell className="mt-1 h-4 w-4 shrink-0 text-brand-sage" />
+              <Bell className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" />
             </Link>
           ))}
         </Card>

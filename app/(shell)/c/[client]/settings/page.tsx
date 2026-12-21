@@ -40,7 +40,7 @@ export default async function ClientSettingsPage({
       <PageHeader eyebrow={client.name} title="Client settings" description="Profile, connected ad accounts and contacts." />
 
       {(searchParams.saved || searchParams.created) && (
-        <p role="status" className="mb-6 rounded-md bg-brand-mint/30 px-4 py-2.5 text-sm text-brand-ink">
+        <p role="status" className="mb-6 rounded-md bg-accent px-4 py-2.5 text-sm text-foreground">
           {searchParams.created ? "Client created. Add their ad accounts and contacts below." : "Changes saved."}
         </p>
       )}

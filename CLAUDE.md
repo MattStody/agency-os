@@ -16,8 +16,9 @@ Internal OS for Boldly Media. Read README.md and docs/MODULES.md first.
 - New tools are modules: `npm run new:module -- <id> --name "…" [--scope client]`.
 
 ## UI
-Executive, uncluttered. Brand tokens in tailwind.config.ts (`brand.*`), serif headings (Newsreader),
-Inter body, off-white `#F3F1EA` page background, white cards. Reuse components in components/ui,
+Minimal and flat, Meta-style. Inter only (bold, compact headings; no uppercase labels), light-gray
+`#F0F2F5` page, white sidebar and cards, Boldly teal (`primary`) as the single accent; use theme tokens
+(`primary`, `secondary`, `muted`, `accent`) rather than raw `brand.*` colours. Reuse components in components/ui,
 components/shell (PageHeader, SectionTitle, EmptyState) and components/forms.
 
 ## Verify

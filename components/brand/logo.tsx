@@ -2,21 +2,21 @@ import { cn } from "@/lib/utils";
 
 // Placeholder wordmark until the official logo file is supplied.
 // To swap: drop the SVG in public/brand/ and render it here.
-export function Logo({ className, tone = "light" }: { className?: string; tone?: "light" | "dark" }) {
+export function Logo({ className, tone = "dark" }: { className?: string; tone?: "light" | "dark" }) {
   return (
-    <span className={cn("inline-flex items-baseline gap-1.5", className)}>
+    <span className={cn("inline-flex items-center gap-1.5", className)}>
       <span
         className={cn(
-          "font-serif text-[22px] font-medium leading-none tracking-tight",
-          tone === "light" ? "text-brand-paper" : "text-brand-ink"
+          "text-[20px] font-bold leading-none tracking-tight",
+          tone === "light" ? "text-white" : "text-brand-teal"
         )}
       >
         Boldly
       </span>
       <span
         className={cn(
-          "rounded-sm px-1 py-px text-[10px] font-semibold uppercase leading-none tracking-[0.14em]",
-          tone === "light" ? "bg-brand-mint/90 text-brand-ink" : "bg-brand-ink text-brand-paper"
+          "rounded px-1 py-0.5 text-[10px] font-semibold leading-none",
+          tone === "light" ? "bg-white/15 text-white" : "bg-brand-teal text-white"
         )}
       >
         OS

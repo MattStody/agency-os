@@ -66,7 +66,7 @@ export function ClientReview(p: ClientReviewProps) {
           )}
         </span>
         <div className="min-w-0">
-          <h2 className="font-serif text-2xl font-medium leading-tight text-brand-ink">{p.title}</h2>
+          <h2 className="text-xl font-bold leading-tight text-foreground">{p.title}</h2>
           <p className="text-sm text-muted-foreground">
             {p.pageName} · {p.variants.length} variant{p.variants.length === 1 ? "" : "s"} for review
           </p>
@@ -83,7 +83,7 @@ export function ClientReview(p: ClientReviewProps) {
             onClick={() => setActive(i)}
             className={cn(
               "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-semibold transition",
-              x.id === v.id ? "border-brand-ink bg-brand-ink text-white" : "bg-white hover:border-brand-sage"
+              x.id === v.id ? "border-primary bg-primary text-white" : "bg-white hover:border-input"
             )}
           >
             <span className={cn("h-2 w-2 rounded-full", STATUS_DOT[x.status])} />
@@ -95,9 +95,9 @@ export function ClientReview(p: ClientReviewProps) {
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0">
           {v.note.trim() && (
-            <div className="mb-4 whitespace-pre-wrap rounded-lg border border-brand-mint bg-brand-mint/25 px-3.5 py-2.5 leading-relaxed">{v.note}</div>
+            <div className="mb-4 whitespace-pre-wrap rounded-lg border border-accent bg-accent px-3.5 py-2.5 leading-relaxed">{v.note}</div>
           )}
-          <div className="rounded-2xl bg-[#E9E6DC] px-4 py-6">
+          <div className="rounded-2xl bg-[#E4E6EB] px-4 py-6">
             <AdPreviews key={v.id} pageName={p.pageName} logoUrl={p.logoUrl} v={v} />
           </div>
           <dl className="mt-6 rounded-xl border bg-white p-4 text-sm">
@@ -119,12 +119,12 @@ export function ClientReview(p: ClientReviewProps) {
           </div>
           {history.length > 0 && (
             <div className="rounded-xl border bg-white p-4">
-              <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">History</p>
+              <p className="mb-3 text-[13px] font-semibold text-muted-foreground">History</p>
               <ol className="space-y-3">
                 {history.map((d) => (
                   <li key={d.id} className="text-sm">
                     <p>
-                      <span className="font-medium text-brand-ink">{d.onBehalfOf ?? d.userName ?? "Client"}</span>{" "}
+                      <span className="font-medium text-foreground">{d.onBehalfOf ?? d.userName ?? "Client"}</span>{" "}
                       {d.decision === "approved" ? "approved" : "requested changes"}
                       {d.onBehalfOf && <span className="text-muted-foreground"> (recorded by {d.userName})</span>}
                     </p>
@@ -149,7 +149,7 @@ export function ClientReview(p: ClientReviewProps) {
 function CopyRow({ label, value }: { label: string; value: string }) {
   return (
     <>
-      <dt className="mt-3 text-[11px] font-bold uppercase tracking-[0.06em] text-muted-foreground first:mt-0">{label}</dt>
+      <dt className="mt-3 text-[13px] font-semibold text-muted-foreground first:mt-0">{label}</dt>
       <dd className="mt-1 whitespace-pre-wrap leading-relaxed">{value || <span className="text-muted-foreground">—</span>}</dd>
     </>
   );
@@ -160,7 +160,7 @@ function StatusLine({ status }: { status: VariantStatus }) {
     return <span className="inline-block rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-900">✓ Approved</span>;
   if (status === "changes")
     return <span className="inline-block rounded-full bg-red-100 px-2.5 py-1 text-xs font-bold text-red-900">Changes requested</span>;
-  return <span className="text-sm font-medium text-brand-ink">Waiting for review</span>;
+  return <span className="text-sm font-medium text-foreground">Waiting for review</span>;
 }
 
 function Decide({

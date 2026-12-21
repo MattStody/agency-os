@@ -55,7 +55,7 @@ export default async function ClientsIndexPage({ searchParams }: { searchParams:
               {clients.map((c) => (
                 <TR key={c.id}>
                   <TD>
-                    <Link href={`/c/${c.slug}`} className="font-medium text-brand-ink hover:underline">
+                    <Link href={`/c/${c.slug}`} className="font-medium text-foreground hover:underline">
                       {c.name}
                     </Link>
                     <p className="text-xs text-muted-foreground">{[c.industry, c.city].filter(Boolean).join(" · ")}</p>

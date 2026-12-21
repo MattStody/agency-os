@@ -62,21 +62,21 @@ export default async function HomePage() {
             <div className="grid gap-4 sm:grid-cols-2">
               {clients.map((c) => (
                 <Link key={c.id} href={`/c/${c.slug}`} className="group rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring">
-                  <Card className="flex h-full flex-col p-5 transition group-hover:border-brand-sage group-hover:shadow-md">
+                  <Card className="flex h-full flex-col p-5 transition group-hover:border-input group-hover:shadow-md">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="font-serif text-xl leading-tight text-brand-ink">{c.name}</p>
+                        <p className="text-[17px] font-semibold leading-tight text-foreground">{c.name}</p>
                         <p className="mt-1 text-xs text-muted-foreground">
                           {[c.industry, c.city].filter(Boolean).join(" · ")}
                         </p>
                       </div>
-                      <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:text-brand-ink" />
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:text-foreground" />
                     </div>
                     <p className="mt-4 line-clamp-2 text-sm text-muted-foreground">{c.services.join(" · ") || "No services listed"}</p>
                     <div className="mt-auto flex items-center justify-between pt-5">
                       <div className="flex flex-wrap gap-1.5">
                         {Array.from(new Set(c.channels.map((ch) => ch.channel))).map((ch) => (
-                          <span key={ch} className="rounded-md bg-brand-paper px-2 py-0.5 text-[11px] font-medium text-brand-sea">
+                          <span key={ch} className="rounded-md bg-muted px-2 py-0.5 text-[11px] font-medium text-primary">
                             {CHANNEL_LABELS[ch]}
                           </span>
                         ))}
@@ -94,7 +94,7 @@ export default async function HomePage() {
           <section>
             <SectionTitle
               action={
-                <Link href="/admin/activity" className="text-xs text-brand-sea hover:underline">
+                <Link href="/admin/activity" className="text-xs text-primary hover:underline">
                   View all
                 </Link>
               }

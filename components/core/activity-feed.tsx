@@ -31,7 +31,7 @@ export function ActivityFeed({
       {Array.from(groups.entries()).map(([key, g]) => (
         <div key={key}>
           {!compact && <p className="mb-2 text-xs font-medium text-muted-foreground">{g.label}</p>}
-          <ol className="relative space-y-3 border-l border-brand-mist pl-5">
+          <ol className="relative space-y-3 border-l border-border pl-5">
             {g.rows.map((e) => (
               <li key={e.id} className="relative">
                 <span className="absolute -left-[25px] top-1.5 h-2 w-2 rounded-full bg-brand-sea ring-4 ring-card" />
@@ -41,7 +41,7 @@ export function ActivityFeed({
                   {showClient && e.clientSlug && (
                     <>
                       {" · "}
-                      <Link href={`/c/${e.clientSlug}`} className="hover:text-brand-ink hover:underline">
+                      <Link href={`/c/${e.clientSlug}`} className="hover:text-foreground hover:underline">
                         {e.clientName}
                       </Link>
                     </>

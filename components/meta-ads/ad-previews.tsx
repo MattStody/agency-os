@@ -183,7 +183,7 @@ function Story({ pageName, logoUrl, v }: Common) {
 }
 
 function PvLabel({ children }: { children: React.ReactNode }) {
-  return <div className="mb-2 text-center text-[11px] font-bold uppercase tracking-[0.06em] text-muted-foreground">{children}</div>;
+  return <div className="mb-2 text-center text-[13px] font-semibold text-muted-foreground">{children}</div>;
 }
 
 const PLACE_LABELS: Record<"all" | Placement, string> = { all: "All", fb: "FB Feed", ig: "IG Feed", story: "Stories / Reels" };
@@ -208,7 +208,7 @@ export function AdPreviews({ pageName, logoUrl, v }: { pageName: string; logoUrl
                 key={k}
                 type="button"
                 onClick={() => setPlace(k)}
-                className={cn("px-3 py-1.5 text-xs font-semibold", current === k ? "bg-brand-ink text-white" : "text-muted-foreground hover:text-brand-ink")}
+                className={cn("px-3 py-1.5 text-xs font-semibold", current === k ? "bg-primary text-white" : "text-muted-foreground hover:text-foreground")}
               >
                 {PLACE_LABELS[k]}
               </button>
@@ -219,7 +219,7 @@ export function AdPreviews({ pageName, logoUrl, v }: { pageName: string; logoUrl
         )}
         {available.includes("story") && (
           <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
-            <input type="checkbox" checked={safe} onChange={(e) => setSafe(e.target.checked)} className="accent-brand-ink" /> Story safe zones
+            <input type="checkbox" checked={safe} onChange={(e) => setSafe(e.target.checked)} className="accent-primary" /> Story safe zones
           </label>
         )}
       </div>

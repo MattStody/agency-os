@@ -23,9 +23,9 @@ export function ReviewList({ rows, showClient, clientView }: { rows: ReviewListR
           <Link
             key={r.id}
             href={`/c/${r.clientSlug}/meta-ads/${r.id}`}
-            className="flex items-center gap-4 px-4 py-3.5 transition hover:bg-brand-paper/50 focus-visible:bg-brand-paper/60 focus-visible:outline-none"
+            className="flex items-center gap-4 px-4 py-3.5 transition hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none"
           >
-            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-brand-paper">
+            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-muted">
               {r.thumb &&
                 (r.thumb.type === "image" ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -38,9 +38,9 @@ export function ReviewList({ rows, showClient, clientView }: { rows: ReviewListR
                 ))}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate font-medium text-brand-ink">{r.title}</p>
+              <p className="truncate font-medium text-foreground">{r.title}</p>
               <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
-                {showClient && <span className="font-medium text-brand-sea">{r.clientName}</span>}
+                {showClient && <span className="font-medium text-primary">{r.clientName}</span>}
                 <span>
                   {r.variantCount} variant{r.variantCount === 1 ? "" : "s"}
                 </span>

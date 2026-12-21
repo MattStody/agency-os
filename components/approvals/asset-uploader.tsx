@@ -105,7 +105,7 @@ export function AssetUploader({ accept, assets, createUpload, register, removeAc
         <ul className="divide-y rounded-lg border bg-white">
           {assets.map((a) => (
             <li key={a.id} className="flex items-center gap-3 px-3 py-2 text-sm">
-              {a.kind === "video" ? <Film className="h-4 w-4 text-brand-sea" /> : <ImageIcon className="h-4 w-4 text-brand-sea" />}
+              {a.kind === "video" ? <Film className="h-4 w-4 text-primary" /> : <ImageIcon className="h-4 w-4 text-primary" />}
               <span className="min-w-0 flex-1 truncate">{a.originalName ?? "File"}</span>
               <span className="text-xs tabular-nums text-muted-foreground">{formatBytes(a.sizeBytes)}</span>
               <ActionButton variant="ghost" size="icon" className="h-7 w-7" action={removeActions[a.id]} confirm="Remove this file?" aria-label="Remove file">
@@ -130,13 +130,13 @@ export function AssetUploader({ accept, assets, createUpload, register, removeAc
           void handle(e.dataTransfer.files);
         }}
         className={cn(
-          "flex w-full flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed bg-white/60 px-4 py-6 text-sm text-muted-foreground transition hover:border-brand-sage hover:bg-white",
-          drag && "border-brand-periwinkle bg-brand-periwinkle/5"
+          "flex w-full flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed bg-white/60 px-4 py-6 text-sm text-muted-foreground transition hover:border-input hover:bg-white",
+          drag && "border-primary bg-primary/5"
         )}
       >
-        <Upload className="h-5 w-5 text-brand-sea" />
+        <Upload className="h-5 w-5 text-primary" />
         <span>
-          <span className="font-medium text-brand-ink">Upload files</span> or drag them here
+          <span className="font-medium text-foreground">Upload files</span> or drag them here
         </span>
         <span className="text-xs">JPG, PNG, WebP, GIF up to 30 MB · MP4, MOV, WebM up to 1 GB</span>
       </button>

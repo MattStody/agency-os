@@ -97,14 +97,14 @@ export function ClientForm({
           {services.map((s) => (
             <label
               key={s}
-              className="flex cursor-pointer items-center gap-2 rounded-full border bg-white px-3 py-1.5 text-sm has-[:checked]:border-brand-periwinkle has-[:checked]:bg-brand-periwinkle/10"
+              className="flex cursor-pointer items-center gap-2 rounded-full border bg-white px-3 py-1.5 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary/10"
             >
               <input
                 type="checkbox"
                 name="services"
                 value={s}
                 defaultChecked={client?.services.includes(s)}
-                className="accent-brand-ink"
+                className="accent-primary"
               />
               {s}
             </label>

@@ -32,10 +32,10 @@ function ContactFields({ contact, idPrefix }: { contact?: ClientContact; idPrefi
       </div>
       <div className="flex flex-wrap gap-5 text-sm">
         <label className="flex items-center gap-2">
-          <input type="checkbox" name="isPrimary" defaultChecked={contact?.isPrimary} className="accent-brand-ink" /> Primary contact
+          <input type="checkbox" name="isPrimary" defaultChecked={contact?.isPrimary} className="accent-primary" /> Primary contact
         </label>
         <label className="flex items-center gap-2">
-          <input type="checkbox" name="isApprover" defaultChecked={contact?.isApprover} className="accent-brand-ink" /> Can approve work
+          <input type="checkbox" name="isApprover" defaultChecked={contact?.isApprover} className="accent-primary" /> Can approve work
         </label>
       </div>
     </>
@@ -60,7 +60,7 @@ function EditContact({
     <details className="group">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 marker:hidden">
         <span className="min-w-0">
-          <span className="flex items-center gap-2 text-sm font-medium text-brand-ink">
+          <span className="flex items-center gap-2 text-sm font-medium text-foreground">
             {contact.name}
             {contact.isPrimary && <Badge variant="mint">Primary</Badge>}
             {contact.isApprover && <Badge variant="lavender">Approver</Badge>}
@@ -70,10 +70,10 @@ function EditContact({
             {[contact.title, contact.email].filter(Boolean).join(" · ")}
           </span>
         </span>
-        <span className="text-xs text-brand-sea group-open:hidden">Edit</span>
+        <span className="text-xs text-primary group-open:hidden">Edit</span>
         <span className="hidden text-xs text-muted-foreground group-open:inline">Close</span>
       </summary>
-      <form action={formAction} className="space-y-4 border-t bg-brand-paper/40 px-4 py-4">
+      <form action={formAction} className="space-y-4 border-t bg-muted/60 px-4 py-4">
         <ContactFields contact={contact} idPrefix={contact.id} />
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">

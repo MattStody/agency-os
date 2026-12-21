@@ -54,7 +54,7 @@ export function ItemForm({
       </div>
 
       {type === "meta_ad" && copyEditable && (
-        <fieldset className="space-y-4 rounded-lg border bg-brand-paper/40 p-4">
+        <fieldset className="space-y-4 rounded-lg border bg-muted/60 p-4">
           <legend className="px-1 text-[13px] font-medium">Ad copy</legend>
           <Field label="Primary text" htmlFor="primaryText">
             <Textarea id="primaryText" name="primaryText" rows={3} defaultValue={copy.primaryText ?? ""} />

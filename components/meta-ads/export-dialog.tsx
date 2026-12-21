@@ -98,14 +98,14 @@ export function ExportDialog(p: ExportDialogProps) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-brand-ink/50 p-4" onClick={(e) => e.target === e.currentTarget && p.onClose()}>
+    <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" onClick={(e) => e.target === e.currentTarget && p.onClose()}>
       <div role="dialog" aria-modal aria-labelledby="export-title" className="max-h-[90vh] w-full max-w-[600px] overflow-auto rounded-2xl bg-white p-6 shadow-xl">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 id="export-title" className="font-serif text-xl font-medium text-brand-ink">Export to Meta</h3>
+            <h3 id="export-title" className="text-lg font-semibold text-foreground">Export to Meta</h3>
             <p className="mt-1 text-sm text-muted-foreground">A .zip with every creative plus a bulk-import CSV. One ad per variant, named after the variant.</p>
           </div>
-          <button onClick={p.onClose} aria-label="Close" className="rounded p-1 text-muted-foreground hover:text-brand-ink">
+          <button onClick={p.onClose} aria-label="Close" className="rounded p-1 text-muted-foreground hover:text-foreground">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -157,7 +157,7 @@ export function ExportDialog(p: ExportDialogProps) {
         </div>
 
         <label className="mt-4 flex items-center gap-2 text-sm font-medium">
-          <input type="checkbox" checked={s.onlyApproved} onChange={(e) => update({ onlyApproved: e.target.checked })} className="accent-brand-ink" />
+          <input type="checkbox" checked={s.onlyApproved} onChange={(e) => update({ onlyApproved: e.target.checked })} className="accent-primary" />
           Only variants marked Approved ({approvedCount} of {live.length})
         </label>
         {error && <p className="mt-3 text-sm text-destructive">{error}</p>}
@@ -181,5 +181,5 @@ export function ExportDialog(p: ExportDialogProps) {
 }
 
 function Section({ children }: { children: React.ReactNode }) {
-  return <h4 className="mb-2 mt-5 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{children}</h4>;
+  return <h4 className="mb-2 mt-5 text-[13px] font-semibold text-muted-foreground">{children}</h4>;
 }

@@ -13,7 +13,7 @@ export default function MagicLinkPage({ searchParams }: { searchParams: { token?
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
       <Logo tone="dark" />
-      <h1 className="mt-10 font-serif text-3xl text-brand-ink">Welcome to Boldly OS</h1>
+      <h1 className="mt-10 text-2xl font-bold text-foreground">Welcome to Boldly OS</h1>
       <p className="mt-2 max-w-sm text-sm text-muted-foreground">Boldly Media&rsquo;s workspace for reviewing and approving your work.</p>
       {searchParams.token ? (
         <form action={redeemLinkAction} className="mt-8">

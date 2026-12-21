@@ -39,7 +39,7 @@ export default async function TeamPage() {
                 return (
                   <TR key={m.id} className={m.isActive ? undefined : "opacity-60"}>
                     <TD>
-                      <p className="font-medium text-brand-ink">
+                      <p className="font-medium text-foreground">
                         {m.name ?? m.email} {self && <span className="text-xs font-normal text-muted-foreground">(you)</span>}
                       </p>
                       <p className="text-xs text-muted-foreground">{[m.title, m.email].filter(Boolean).join(" · ")}</p>

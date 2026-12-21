@@ -65,9 +65,9 @@ export default async function ClientOverviewPage({ params }: { params: { client:
       {approvals && approvals.pending + approvals.changes_requested > 0 && (
         <Link
           href={`/c/${client.slug}/approvals${access.isInternal ? "" : "?status=pending"}`}
-          className="mb-8 flex items-center justify-between gap-4 rounded-xl border border-brand-periwinkle/40 bg-brand-periwinkle/10 px-5 py-4 transition hover:border-brand-periwinkle"
+          className="mb-8 flex items-center justify-between gap-4 rounded-xl border border-primary/40 bg-primary/10 px-5 py-4 transition hover:border-primary"
         >
-          <span className="text-sm text-brand-ink">
+          <span className="text-sm text-foreground">
             {access.isInternal ? (
               <>
                 <strong className="font-semibold">{approvals.pending}</strong> awaiting the client ·{" "}
@@ -81,7 +81,7 @@ export default async function ClientOverviewPage({ params }: { params: { client:
               "Boldly is working on your requested changes."
             )}
           </span>
-          <span className="text-sm font-medium text-brand-ink">Open approvals →</span>
+          <span className="text-sm font-medium text-foreground">Open approvals →</span>
         </Link>
       )}
 
@@ -119,9 +119,9 @@ export default async function ClientOverviewPage({ params }: { params: { client:
                   <TBody>
                     {channels.map((ch) => (
                       <TR key={ch.id}>
-                        <TD className="font-medium text-brand-ink">{CHANNEL_LABELS[ch.channel]}</TD>
+                        <TD className="font-medium text-foreground">{CHANNEL_LABELS[ch.channel]}</TD>
                         <TD className="text-muted-foreground">{ch.label ?? "—"}</TD>
-                        <TD className="text-right font-mono text-[12.5px] text-brand-sea">{ch.externalAccountId}</TD>
+                        <TD className="text-right font-mono text-[12.5px] text-primary">{ch.externalAccountId}</TD>
                       </TR>
                     ))}
                   </TBody>
@@ -140,13 +140,13 @@ export default async function ClientOverviewPage({ params }: { params: { client:
                     <Link
                       key={m.id}
                       href={`/c/${client.slug}/${m.path}`}
-                      className="flex items-start gap-3 rounded-xl border bg-card p-4 transition hover:border-brand-sage"
+                      className="flex items-start gap-3 rounded-xl border bg-card p-4 transition hover:border-input"
                     >
-                      <span className="rounded-lg bg-brand-paper p-2 text-brand-sea">
+                      <span className="rounded-lg bg-muted p-2 text-primary">
                         <Icon className="h-4 w-4" />
                       </span>
                       <span className="min-w-0">
-                        <span className="flex items-center gap-2 text-sm font-medium text-brand-ink">
+                        <span className="flex items-center gap-2 text-sm font-medium text-foreground">
                           {m.name}
                           {m.status === "planned" && <Badge variant="muted">Soon</Badge>}
                         </span>
@@ -168,14 +168,14 @@ export default async function ClientOverviewPage({ params }: { params: { client:
               {contacts.map((ct) => (
                 <div key={ct.id} className="p-4">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-medium text-brand-ink">{ct.name}</p>
+                    <p className="text-sm font-medium text-foreground">{ct.name}</p>
                     <div className="flex gap-1">
                       {ct.isPrimary && <Badge variant="mint">Primary</Badge>}
                       {ct.isApprover && <Badge variant="lavender">Approver</Badge>}
                     </div>
                   </div>
                   {ct.title && <p className="text-xs text-muted-foreground">{ct.title}</p>}
-                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-brand-sea">
+                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-primary">
                     {ct.email && (
                       <a href={`mailto:${ct.email}`} className="inline-flex items-center gap-1 hover:underline">
                         <Mail className="h-3 w-3" /> {ct.email}

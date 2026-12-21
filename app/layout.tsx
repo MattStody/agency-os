@@ -1,15 +1,8 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-newsreader",
-  display: "swap",
-  style: ["normal", "italic"],
-  adjustFontFallback: false,
-});
 
 export const metadata: Metadata = {
   title: { default: "Boldly OS", template: "%s · Boldly OS" },
@@ -19,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-CA" className={`${inter.variable} ${newsreader.variable}`}>
+    <html lang="en-CA" className={inter.variable}>
       <body>{children}</body>
     </html>
   );

@@ -35,13 +35,13 @@ export function ApprovalHistory({ versions, decisions }: { versions: VersionView
   events.sort((a, b) => b.at.getTime() - a.at.getTime());
 
   return (
-    <ol className="relative space-y-4 border-l border-brand-mist pl-5">
+    <ol className="relative space-y-4 border-l border-border pl-5">
       {events.map((e, i) => (
         <li key={i} className="relative">
           <span
             className={cn(
               "absolute -left-[25px] top-1.5 h-2 w-2 rounded-full ring-4 ring-card",
-              e.tone === "approved" ? "bg-emerald-600" : e.tone === "changes" ? "bg-amber-600" : e.tone === "sent" ? "bg-brand-periwinkle" : "bg-brand-sage"
+              e.tone === "approved" ? "bg-emerald-600" : e.tone === "changes" ? "bg-amber-600" : e.tone === "sent" ? "bg-primary" : "bg-muted-foreground"
             )}
           />
           <p className="text-sm">{e.text}</p>

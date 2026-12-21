@@ -37,32 +37,11 @@ export default async function LoginPage({
   }
 
   return (
-    <div className="grid min-h-screen md:grid-cols-[1.1fr_1fr]">
-      <section className="relative hidden overflow-hidden bg-brand-ink p-12 md:flex md:flex-col md:justify-between">
-        <Logo className="relative z-10" />
-        <div className="relative z-10 max-w-md">
-          <p className="mb-4 text-[11px] font-medium uppercase tracking-[0.18em] text-brand-mint">
-            Boldly Media · Hamilton, ON
-          </p>
-          <h1 className="font-serif text-[44px] font-normal leading-[1.05] text-brand-paper">
-            One home for how we <em className="text-brand-mint">grow</em> our clients.
-          </h1>
-        </div>
-        <p className="relative z-10 text-xs text-brand-sage">For the Boldly team and the clients we work with.</p>
-        <svg aria-hidden className="absolute -right-24 -top-24 h-[520px] w-[520px] opacity-[0.12]" viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="98" fill="none" stroke="#A9E0D6" strokeWidth="0.6" />
-          <circle cx="100" cy="100" r="70" fill="none" stroke="#7F9BF2" strokeWidth="0.6" />
-          <circle cx="100" cy="100" r="42" fill="none" stroke="#C7C0F6" strokeWidth="0.6" />
-        </svg>
-      </section>
-
-      <section className="flex items-center justify-center px-6 py-16">
-        <div className="w-full max-w-sm">
-          <div className="mb-10 md:hidden">
-            <Logo tone="dark" />
-          </div>
-          <h2 className="font-serif text-3xl font-medium text-brand-ink">Sign in</h2>
-          <p className="mt-2 text-sm text-muted-foreground">Enter your email and we&rsquo;ll send you a link to sign in. No password needed.</p>
+    <div className="flex min-h-screen flex-col items-center justify-center px-4 py-12">
+      <Logo className="mb-6 scale-125" />
+      <div className="w-full max-w-[400px] rounded-lg bg-white p-6 shadow-[0_2px_12px_rgba(0,0,0,0.08)]">
+          <h1 className="text-xl font-bold text-foreground">Sign in to Boldly OS</h1>
+          <p className="mt-1 text-sm text-muted-foreground">We&rsquo;ll email you a link to sign in. No password needed.</p>
 
           {searchParams.error && (
             <p role="alert" className="mt-6 rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">
@@ -70,15 +49,15 @@ export default async function LoginPage({
             </p>
           )}
 
-          <div className="mt-8">
+          <div className="mt-5">
             {searchParams.sent ? (
-              <div role="status" className="rounded-lg border border-brand-mint bg-brand-mint/25 px-4 py-4 text-sm">
-                <p className="font-medium text-brand-ink">Check your inbox</p>
+              <div role="status" className="rounded-lg bg-accent px-4 py-4 text-sm">
+                <p className="font-medium text-foreground">Check your inbox</p>
                 <p className="mt-1 text-muted-foreground">
-                  If <span className="font-medium text-brand-ink">{searchParams.sent}</span> has access to Boldly OS, a sign-in link is on its
+                  If <span className="font-medium text-foreground">{searchParams.sent}</span> has access to Boldly OS, a sign-in link is on its
                   way. It expires in 30 minutes.
                 </p>
-                <a href={`/login${next !== "/" ? `?next=${encodeURIComponent(next)}` : ""}`} className="mt-3 inline-block text-brand-sea underline">
+                <a href={`/login${next !== "/" ? `?next=${encodeURIComponent(next)}` : ""}`} className="mt-3 inline-block text-primary underline">
                   Use a different email
                 </a>
               </div>
@@ -105,9 +84,9 @@ export default async function LoginPage({
           </div>
 
           {demoEnabled && demoChoices.length > 0 && (
-            <div className="mt-10">
-              <div className="mb-3 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
-                <span className="h-px flex-1 bg-border" /> Demo accounts <span className="h-px flex-1 bg-border" />
+            <div className="mt-6 border-t pt-5">
+              <div className="mb-3 text-[13px] font-semibold text-muted-foreground">
+                Demo accounts
               </div>
               <ul className="space-y-2">
                 {demoChoices.map((u) => (
@@ -117,13 +96,13 @@ export default async function LoginPage({
                       <input type="hidden" name="next" value={next} />
                       <button
                         type="submit"
-                        className="flex w-full items-center justify-between rounded-lg border bg-white px-4 py-3 text-left transition hover:border-brand-sage hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="flex w-full items-center justify-between rounded-lg border bg-white px-4 py-2.5 text-left transition hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <span>
-                          <span className="block text-sm font-medium text-brand-ink">{u.name}</span>
+                          <span className="block text-sm font-medium text-foreground">{u.name}</span>
                           <span className="block text-xs text-muted-foreground">{u.title}</span>
                         </span>
-                        <span className="text-xs font-medium text-brand-sea">{ROLE_LABELS[u.role]}</span>
+                        <span className="text-xs font-medium text-primary">{ROLE_LABELS[u.role]}</span>
                       </button>
                     </form>
                   </li>
@@ -134,8 +113,8 @@ export default async function LoginPage({
               </p>
             </div>
           )}
-        </div>
-      </section>
+      </div>
+      <p className="mt-6 text-xs text-muted-foreground">Boldly Media · Hamilton, ON</p>
     </div>
   );
 }

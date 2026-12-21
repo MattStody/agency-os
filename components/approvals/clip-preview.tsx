@@ -5,7 +5,7 @@ import { VideoPlayer } from "./player";
 export function ClipPreview({ assets }: { assets: AssetView[] }) {
   if (assets.length === 0) {
     return (
-      <div className="mx-auto flex aspect-[9/16] max-h-[640px] w-full max-w-[360px] items-center justify-center rounded-2xl bg-brand-ink/90 text-sm text-brand-sage">
+      <div className="mx-auto flex aspect-[9/16] max-h-[640px] w-full max-w-[360px] items-center justify-center rounded-2xl bg-[#1C1E21] text-sm text-white/70">
         No video yet
       </div>
     );

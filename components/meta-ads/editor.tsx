@@ -342,7 +342,7 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
         </div>
       </div>
       {notice && (
-        <p role="status" className="mb-5 rounded-md bg-brand-mint/30 px-4 py-2.5 text-sm text-brand-ink">
+        <p role="status" className="mb-5 rounded-md bg-accent px-4 py-2.5 text-sm text-foreground">
           {notice}
         </p>
       )}
@@ -405,7 +405,7 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
                     }}
                     className={cn(
                       "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-semibold transition",
-                      x.id === v.id ? "border-brand-ink bg-brand-ink text-white" : "bg-white hover:border-brand-sage"
+                      x.id === v.id ? "border-primary bg-primary text-white" : "bg-white hover:border-input"
                     )}
                   >
                     <span className={cn("h-2 w-2 rounded-full", STATUS_DOT[x.status])} />
@@ -443,14 +443,14 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
                   void handleFile(e.dataTransfer.files[0], "variant");
                 }}
               >
-                <strong className="text-brand-ink">{v.media ? "Replace creative" : "Drop an image or video"}</strong>
+                <strong className="text-foreground">{v.media ? "Replace creative" : "Drop an image or video"}</strong>
                 <br />
                 {upload && !upload.error ? `Uploading… ${Math.round(upload.progress * 100)}%` : v.media ? v.media.name : "or click to upload · images up to 30 MB, video MP4/MOV/WebM"}
                 <input type="file" accept="image/*,video/mp4,video/quicktime,video/webm" hidden onChange={(e) => void handleFile(e.target.files?.[0], "variant")} />
               </label>
               {upload?.error && <p className="mt-1.5 text-xs text-destructive">{upload.error}</p>}
               {aspectOf(v.media) ? (
-                <p className="mt-2.5 rounded-lg bg-brand-mint/30 px-2.5 py-2 text-xs font-semibold text-brand-teal">{specLine(v.media)}</p>
+                <p className="mt-2.5 rounded-lg bg-accent px-2.5 py-2 text-xs font-semibold text-primary">{specLine(v.media)}</p>
               ) : (
                 <div className="mt-3">
                   <p className="mb-1.5 text-[13px] font-medium">Feed crop</p>
@@ -459,7 +459,7 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
                       <button
                         key={k}
                         onClick={() => patchVariant(v.id, { ratio: k as Ratio }, true)}
-                        className={cn("px-3 py-1.5 text-xs font-semibold", v.ratio === k ? "bg-brand-ink text-white" : "text-muted-foreground")}
+                        className={cn("px-3 py-1.5 text-xs font-semibold", v.ratio === k ? "bg-primary text-white" : "text-muted-foreground")}
                       >
                         {l}
                       </button>
@@ -581,7 +581,7 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-xl border bg-white p-4">
-      <h2 className="mb-3 font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{title}</h2>
+      <h2 className="mb-3 text-[15px] font-semibold text-foreground">{title}</h2>
       {children}
     </section>
   );
@@ -608,7 +608,7 @@ function VariantHistory({ decisions }: { decisions: DecisionRow[] }) {
           <li key={d.id} className="text-sm">
             <p>
               <span className={cn("mr-1.5 inline-block h-2 w-2 rounded-full", d.decision === "approved" ? "bg-emerald-600" : "bg-red-600")} />
-              <span className="font-medium text-brand-ink">{d.onBehalfOf ?? d.userName ?? "Client"}</span>{" "}
+              <span className="font-medium text-foreground">{d.onBehalfOf ?? d.userName ?? "Client"}</span>{" "}
               {d.decision === "approved" ? "approved" : "requested changes"}
             </p>
             {d.note && <p className="mt-0.5 whitespace-pre-line text-muted-foreground">“{d.note}”</p>}

@@ -62,20 +62,20 @@ export function CommentThread({
                 id={`comment-${c.id}`}
                 className={cn(
                   "scroll-mt-24 rounded-lg border px-3.5 py-3",
-                  c.isInternal ? "border-dashed border-brand-sage bg-brand-paper/60" : "bg-white",
+                  c.isInternal ? "border-dashed border-input bg-muted/60" : "bg-white",
                   c.resolvedAt && "opacity-60"
                 )}
               >
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="flex min-w-0 items-center gap-1.5">
-                    <span className="truncate font-medium text-brand-ink">{c.authorName ?? "Someone"}</span>
+                    <span className="truncate font-medium text-foreground">{c.authorName ?? "Someone"}</span>
                     {c.authorIsStaff && (
-                      <span className="rounded bg-brand-ink px-1 py-px text-[9px] font-semibold uppercase tracking-wider text-brand-mint">
+                      <span className="rounded bg-secondary px-1.5 py-px text-[11px] font-semibold text-muted-foreground">
                         Boldly
                       </span>
                     )}
                     {c.isInternal && (
-                      <span className="inline-flex items-center gap-0.5 text-[10px] font-medium uppercase tracking-wider text-brand-sea">
+                      <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-primary">
                         <Lock className="h-3 w-3" /> Internal
                       </span>
                     )}
@@ -91,7 +91,7 @@ export function CommentThread({
                       <button
                         type="button"
                         onClick={() => seek(c.timecodeS!)}
-                        className="mr-1.5 inline-flex items-center gap-1 rounded bg-brand-periwinkle/15 px-1.5 py-px align-middle font-mono text-xs text-brand-ink hover:bg-brand-periwinkle/30"
+                        className="mr-1.5 inline-flex items-center gap-1 rounded bg-primary/15 px-1.5 py-px align-middle font-mono text-xs text-foreground hover:bg-primary/30"
                         title="Jump to this moment"
                       >
                         <Clock className="h-3 w-3" /> {formatTimecode(c.timecodeS)}
@@ -135,13 +135,13 @@ export function CommentThread({
             <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
               {hasVideo && (
                 <label className="flex items-center gap-1.5">
-                  <input type="checkbox" checked={stamp} onChange={(e) => setStamp(e.target.checked)} className="accent-brand-ink" />
-                  At <span className="font-mono text-brand-ink">{formatTimecode(currentTime)}</span>
+                  <input type="checkbox" checked={stamp} onChange={(e) => setStamp(e.target.checked)} className="accent-primary" />
+                  At <span className="font-mono text-foreground">{formatTimecode(currentTime)}</span>
                 </label>
               )}
               {isInternal && (
                 <label className="flex items-center gap-1.5">
-                  <input type="checkbox" name="isInternal" className="accent-brand-ink" /> Internal note
+                  <input type="checkbox" name="isInternal" className="accent-primary" /> Internal note
                 </label>
               )}
             </div>

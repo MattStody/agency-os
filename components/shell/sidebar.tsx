@@ -34,7 +34,7 @@ export function Sidebar(props: SidebarProps) {
   return (
     <>
       {/* Mobile top bar */}
-      <div className="sticky top-0 z-30 flex h-14 items-center justify-between bg-brand-ink px-4 md:hidden">
+      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-white px-4 md:hidden">
         <Link href="/" aria-label="Boldly OS home">
           <Logo />
         </Link>
@@ -42,7 +42,7 @@ export function Sidebar(props: SidebarProps) {
         <NotificationBell unread={props.unread} />
         <button
           onClick={() => setOpen((o) => !o)}
-          className="rounded-md p-2 text-brand-paper hover:bg-white/10"
+          className="rounded-full p-2 text-foreground hover:bg-secondary"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
@@ -52,14 +52,14 @@ export function Sidebar(props: SidebarProps) {
       </div>
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-[264px] flex-col bg-brand-ink text-brand-paper transition-transform md:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-[264px] flex-col border-r bg-white text-foreground transition-transform md:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full"
         )}
       >
         <SidebarBody {...props} pathname={pathname} />
       </aside>
       {open && (
-        <div className="fixed inset-0 z-30 bg-brand-ink/40 md:hidden" onClick={() => setOpen(false)} aria-hidden />
+        <div className="fixed inset-0 z-30 bg-black/30 md:hidden" onClick={() => setOpen(false)} aria-hidden />
       )}
     </>
   );
@@ -70,11 +70,11 @@ function NotificationBell({ unread }: { unread: number }) {
     <Link
       href="/notifications"
       aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"}
-      className="relative rounded-md p-2 text-brand-sage outline-none transition hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-brand-periwinkle"
+      className="relative flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-foreground outline-none transition hover:bg-[#D8DADF] focus-visible:ring-2 focus-visible:ring-ring"
     >
       <Bell className="h-[18px] w-[18px]" />
       {unread > 0 && (
-        <span className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-periwinkle px-1 text-[10px] font-semibold text-brand-ink">
+        <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold text-white">
           {unread > 9 ? "9+" : unread}
         </span>
       )}
@@ -99,7 +99,7 @@ function SidebarBody({ clients, fallbackSlug, sections, user, pathname, unread }
   return (
     <>
       <div className="flex h-16 shrink-0 items-center justify-between pl-5 pr-3">
-        <Link href="/" aria-label="Boldly OS home" className="rounded outline-none focus-visible:ring-2 focus-visible:ring-brand-periwinkle">
+        <Link href="/" aria-label="Boldly OS home" className="rounded outline-none focus-visible:ring-2 focus-visible:ring-ring">
           <Logo />
         </Link>
         <NotificationBell unread={unread} />
@@ -107,12 +107,12 @@ function SidebarBody({ clients, fallbackSlug, sections, user, pathname, unread }
       <div className="px-3 pb-2">
         <ClientSwitcher clients={clients} currentSlug={slug} />
       </div>
-      <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-4" aria-label="Main">
+      <nav className="flex-1 space-y-5 overflow-y-auto px-2 py-3" aria-label="Main">
         {sections
           .filter((s) => s.items.length > 0)
           .map((section) => (
             <div key={section.label}>
-              <p className="mb-1.5 px-3 text-[10px] font-medium uppercase tracking-[0.16em] text-brand-sage/80">
+              <p className="mb-1 px-3 text-[13px] font-semibold text-muted-foreground">
                 {section.label}
               </p>
               <ul className="space-y-0.5">
@@ -121,26 +121,26 @@ function SidebarBody({ clients, fallbackSlug, sections, user, pathname, unread }
                   const active = isActive(href, item);
                   const inner = (
                     <>
-                      <span className={cn("shrink-0 [&>svg]:h-[17px] [&>svg]:w-[17px]", active ? "text-brand-mint" : "text-brand-sage")}>
+                      <span className={cn("shrink-0 [&>svg]:h-[17px] [&>svg]:w-[17px]", active ? "text-primary" : "text-muted-foreground")}>
                         {item.icon}
                       </span>
                       <span className="flex-1 truncate">{item.name}</span>
                       {item.status === "planned" && (
-                        <span className="rounded-full border border-white/15 px-1.5 py-px text-[9px] font-medium uppercase tracking-wider text-brand-sage">
+                        <span className="rounded-full bg-secondary px-1.5 py-px text-[10px] font-medium text-muted-foreground">
                           Soon
                         </span>
                       )}
                       {item.status === "beta" && (
-                        <span className="rounded-full bg-brand-lavender/20 px-1.5 py-px text-[9px] font-medium uppercase tracking-wider text-brand-lavender">
+                        <span className="rounded-full bg-accent px-1.5 py-px text-[10px] font-medium text-primary">
                           Beta
                         </span>
                       )}
                     </>
                   );
                   const cls = cn(
-                    "flex items-center gap-3 rounded-md px-3 py-2 text-[13.5px] outline-none transition focus-visible:ring-2 focus-visible:ring-brand-periwinkle",
-                    active ? "bg-white/10 font-medium text-white" : "text-brand-mist/85 hover:bg-white/[0.06] hover:text-white",
-                    item.status === "planned" && !active && "text-brand-mist/55"
+                    "flex items-center gap-3 rounded-lg px-3 py-2 text-[14px] font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-ring",
+                    active ? "bg-accent text-primary" : "text-foreground hover:bg-secondary/70",
+                    item.status === "planned" && !active && "text-muted-foreground"
                   );
                   return (
                     <li key={item.id}>
@@ -160,7 +160,7 @@ function SidebarBody({ clients, fallbackSlug, sections, user, pathname, unread }
             </div>
           ))}
       </nav>
-      <div className="border-t border-white/10 p-3">
+      <div className="border-t p-2">
         <UserMenu {...user} />
       </div>
     </>

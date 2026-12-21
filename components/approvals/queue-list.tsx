@@ -19,13 +19,13 @@ export function QueueList({ rows, showClient, clientView }: { rows: QueueRow[]; 
         <Link
           key={r.id}
           href={`/c/${r.clientSlug}/approvals/${r.id}`}
-          className="flex items-center gap-4 px-4 py-3.5 transition hover:bg-brand-paper/50 focus-visible:bg-brand-paper/60 focus-visible:outline-none"
+          className="flex items-center gap-4 px-4 py-3.5 transition hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none"
         >
           <Thumb row={r} />
           <div className="min-w-0 flex-1">
-            <p className="truncate font-medium text-brand-ink">{r.title}</p>
+            <p className="truncate font-medium text-foreground">{r.title}</p>
             <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs text-muted-foreground">
-              {showClient && <span className="font-medium text-brand-sea">{r.clientName}</span>}
+              {showClient && <span className="font-medium text-primary">{r.clientName}</span>}
               <TypeLabel type={r.type} />
               {r.versionNo && <span>v{r.versionNo}</span>}
               {r.commentCount > 0 && (
@@ -36,7 +36,7 @@ export function QueueList({ rows, showClient, clientView }: { rows: QueueRow[]; 
             </div>
           </div>
           <div className="hidden w-28 text-right text-xs sm:block">
-            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">Needed by</p>
+            <p className="text-[11px] text-muted-foreground">Needed by</p>
             <DueDate dueAt={r.dueAt} open={OPEN.includes(r.status)} />
           </div>
           <div className="w-36 text-right">
@@ -49,7 +49,7 @@ export function QueueList({ rows, showClient, clientView }: { rows: QueueRow[]; 
 }
 
 function Thumb({ row }: { row: QueueRow }) {
-  const box = cn("relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-brand-paper", row.type === "clip" && "w-10");
+  const box = cn("relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-muted", row.type === "clip" && "w-10");
   if (!row.thumb) return <div className={box} />;
   return (
     <div className={box}>
@@ -100,12 +100,12 @@ export function QueueTabs({
             aria-current={active ? "page" : undefined}
             className={cn(
               "-mb-px flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-2 text-sm transition",
-              active ? "border-brand-ink font-medium text-brand-ink" : "border-transparent text-muted-foreground hover:text-brand-ink"
+              active ? "border-primary font-medium text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
             )}
           >
             {t.label}
             {t.n !== undefined && t.n > 0 && (
-              <span className={cn("rounded-full px-1.5 text-[11px] tabular-nums", active ? "bg-brand-ink text-brand-paper" : "bg-muted")}>{t.n}</span>
+              <span className={cn("rounded-full px-1.5 text-[11px] tabular-nums", active ? "bg-primary text-white" : "bg-muted")}>{t.n}</span>
             )}
           </Link>
         );

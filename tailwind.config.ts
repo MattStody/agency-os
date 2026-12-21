@@ -19,7 +19,8 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-inter)", "Inter", "Arial", "sans-serif"],
-        serif: ["var(--font-newsreader)", "Newsreader", "Georgia", "serif"],
+        // All sans: kept so any stray `font-serif` renders as Inter.
+        serif: ["var(--font-inter)", "Inter", "Arial", "sans-serif"],
       },
       colors: {
         brand: {
@@ -33,7 +34,7 @@ const config: Config = {
           mist: "#D2E4E1",
           periwinkle: "#7F9BF2",
           lavender: "#C7C0F6",
-          paper: "#F3F1EA",
+          paper: "#F0F2F5",
         },
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

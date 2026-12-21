@@ -8,7 +8,7 @@ export function FormMessage({ state, className }: { state: ActionState; classNam
       role={state.error ? "alert" : "status"}
       className={cn(
         "rounded-md px-3 py-2 text-sm",
-        state.error ? "bg-destructive/10 text-destructive" : "bg-brand-mint/30 text-brand-ink",
+        state.error ? "bg-destructive/10 text-destructive" : "bg-accent text-foreground",
         className
       )}
     >

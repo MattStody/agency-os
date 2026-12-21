@@ -103,8 +103,8 @@ function RowList({ rows, cta }: { rows: Row[]; cta?: boolean }) {
       {rows.map((r) => {
         const Icon = r.kind === "ads" ? Megaphone : Clapperboard;
         return (
-          <Link key={r.href} href={r.href} className="group flex items-center gap-4 px-4 py-3.5 transition hover:bg-brand-paper/50">
-            <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-md bg-brand-paper text-brand-sea">
+          <Link key={r.href} href={r.href} className="group flex items-center gap-4 px-4 py-3.5 transition hover:bg-muted/60">
+            <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-md bg-muted text-primary">
               {r.thumb ? (
                 r.thumb.type === "image" ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -117,7 +117,7 @@ function RowList({ rows, cta }: { rows: Row[]; cta?: boolean }) {
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate font-medium text-brand-ink">{r.title}</p>
+              <p className="truncate font-medium text-foreground">{r.title}</p>
               <p className="mt-0.5 text-xs text-muted-foreground">{r.detail}</p>
             </div>
             {cta ? (
@@ -125,7 +125,7 @@ function RowList({ rows, cta }: { rows: Row[]; cta?: boolean }) {
                 Review
               </Badge>
             ) : (
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-brand-ink" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-foreground" />
             )}
           </Link>
         );
