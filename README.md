@@ -13,7 +13,7 @@ Tailwind / shadcn-style UI · Vitest + PGlite.
 npm install
 cp .env.example .env.local          # then set AUTH_SECRET (openssl rand -base64 32)
 docker compose up -d                # local Postgres on :5432 (or point DATABASE_URL elsewhere)
-npm run db:reset                    # migrate + seed 3 demo clients and 6 approval items
+npm run db:reset                    # migrate + seed 3 demo clients, 6 clips and 2 Meta ad reviews
 npm run dev                         # http://localhost:3000
 ```
 
@@ -113,10 +113,9 @@ Tests in `tests/scoping.db.test.ts` run raw unfiltered SQL as each role against 
 Pages resolve clients with `requireClient(slug)`, which 404s for clients outside your scope
 (no "exists but forbidden" leak).
 
-### Approvals
+### Clip approvals
 
-One queue for client sign-off on **Meta ads** (single image/video or carousel, with ad copy) and
-**video clips/reels**.
+One queue for client sign-off on **video clips and reels** (Meta ads have their own module below).
 
 ```
 draft ──send──▶ pending ──client decides──▶ approved | changes_requested
@@ -158,7 +157,8 @@ and every client's reviews at `/tools/meta-ads`).
 - **Export to Meta:** a .zip of creatives plus an Ads Manager bulk-import CSV (campaign / ad set /
   Page ID, UTM tags, per-variant destinations, optionally approved-only), built in the browser.
 
-The older **Approvals** module still handles video clips/reels (and simple one-off Meta ads).
+**Clip approvals** (the Approvals module) handles video clips and reels. New Meta ads are always made in
+Meta ad approvals; any older Meta-ad items in Clip approvals stay viewable.
 
 ### Roles
 

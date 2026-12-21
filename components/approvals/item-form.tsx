@@ -1,14 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import { useFormState } from "react-dom";
 import { FormMessage } from "@/components/forms/form-message";
 import { SubmitButton } from "@/components/forms/submit-button";
 import { Field, Input, Select, Textarea } from "@/components/ui/input";
 import { initialActionState, type ActionState } from "@/lib/actions";
-import { cn } from "@/lib/utils";
 import type { AdCopy, ApprovalType } from "@/modules/approvals/schema";
-import { CTA_OPTIONS, TYPE_LABELS } from "@/modules/approvals/validation";
+import { CTA_OPTIONS } from "@/modules/approvals/validation";
 
 export function ItemForm({
   action,
@@ -29,35 +27,13 @@ export function ItemForm({
   submitLabel: string;
 }) {
   const [state, formAction] = useFormState(action, initialActionState);
-  const [type, setType] = useState<ApprovalType>(initial?.type ?? "meta_ad");
+  const type: ApprovalType = initial?.type ?? "clip";
   const copy = initial?.copy ?? {};
 
   return (
     <form action={formAction} className="space-y-6">
-      {!initial ? (
-        <fieldset>
-          <legend className="mb-2 text-[13px] font-medium">What needs approval?</legend>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {(["meta_ad", "clip"] as const).map((t) => (
-              <label
-                key={t}
-                className={cn(
-                  "cursor-pointer rounded-lg border bg-white px-4 py-3 transition",
-                  type === t ? "border-brand-ink ring-1 ring-brand-ink" : "hover:border-brand-sage"
-                )}
-              >
-                <input type="radio" name="type" value={t} checked={type === t} onChange={() => setType(t)} className="sr-only" />
-                <span className="block text-sm font-medium text-brand-ink">{TYPE_LABELS[t]}</span>
-                <span className="block text-xs text-muted-foreground">
-                  {t === "meta_ad" ? "Image, video or carousel with ad copy" : "A video clip or reel, e.g. from Riverside"}
-                </span>
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      ) : (
-        <input type="hidden" name="type" value={type} />
-      )}
+      {/* New items are always clips; Meta ads live in Meta ad approvals. */}
+      <input type="hidden" name="type" value={type} />
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Title" htmlFor="title" className="sm:col-span-2">

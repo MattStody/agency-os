@@ -70,44 +70,36 @@ interface SeedItem {
   versions: SeedVersion[];
 }
 
-const img = (file: string): SeedAsset => ({ file, width: 1080, height: 1080 });
 const vid = (file: string, durationS: number): SeedAsset => ({ file, width: 540, height: 960, durationS });
 
+// Clip approvals only — Meta ads live in the Meta ad approvals module (db/seed/meta-ads.ts).
 export const DEMO_APPROVAL_IDS = {
-  harbourlineAd: "30000000-0000-4000-8000-000000000001",
+  harbourlineTestimonial: "30000000-0000-4000-8000-000000000001",
   harbourlineClip: "30000000-0000-4000-8000-000000000002",
-  northvaleAd: "30000000-0000-4000-8000-000000000003",
+  northvaleWebinar: "30000000-0000-4000-8000-000000000003",
   northvaleClip: "30000000-0000-4000-8000-000000000004",
   escarpmentReel: "30000000-0000-4000-8000-000000000005",
-  escarpmentCarousel: "30000000-0000-4000-8000-000000000006",
+  escarpmentBumper: "30000000-0000-4000-8000-000000000006",
 } as const;
 
 const ITEMS: SeedItem[] = [
   {
-    id: DEMO_APPROVAL_IDS.harbourlineAd,
+    id: DEMO_APPROVAL_IDS.harbourlineTestimonial,
     clientId: C.harbourline,
-    type: "meta_ad",
-    title: "Spring new-patient offer — feed ad",
-    description: "Prospecting, 25 km around the three clinics. Runs Mar 3 – Apr 14.",
+    type: "clip",
+    title: "Patient testimonial — Maria’s first visit",
+    description: "30-second cut for Reels and Stories. Captions burned in.",
     status: "pending",
     dueInDays: 3,
-    sourceRef: "Ad set: NP Spring · Prospecting",
+    sourceRef: "Riverside: Patient stories · Maria",
     by: "specialist",
     versions: [
       {
         createdAt: 2 * D,
         by: "specialist",
         sentAt: 1 * D,
-        copy: {
-          primaryText:
-            "New to Harbourline? Book your first cleaning this spring and take home a professional whitening kit on us. Three Hamilton clinics, evening appointments available.",
-          headline: "Your smile, seen this spring",
-          description: "Free whitening kit with first cleaning",
-          cta: "Book now",
-          url: "https://harbourline-dental.example/new-patients",
-        },
-        assets: [img("harbourline-spring-offer.jpg")],
-        comments: [{ by: "specialist", at: 1 * D, body: "Here's the spring prospecting ad. Copy follows the offer terms you sent on the 12th." }],
+        assets: [vid("harbourline-testimonial.mp4", 11)],
+        comments: [{ by: "specialist", at: 1 * D, body: "Here’s Maria’s testimonial. Music is licensed for paid social." }],
       },
     ],
   },
@@ -139,32 +131,27 @@ const ITEMS: SeedItem[] = [
     ],
   },
   {
-    id: DEMO_APPROVAL_IDS.northvaleAd,
+    id: DEMO_APPROVAL_IDS.northvaleWebinar,
     clientId: C.northvale,
-    type: "meta_ad",
-    title: "First-home mortgage webinar — registration ad",
+    type: "clip",
+    title: "First-home webinar — promo reel",
     status: "approved",
     dueInDays: -2,
-    sourceRef: "Campaign: Mortgages · Webinar Q1",
+    sourceRef: "Riverside: Mortgage webinar teaser",
     by: "specialist",
     versions: [
       {
         createdAt: 9 * D,
         by: "specialist",
         sentAt: 8 * D,
-        copy: {
-          primaryText: "Buying your first home? Join Northvale's free webinar and get your questions answered by our mortgage team.",
-          headline: "Your first home, without the guesswork",
-          cta: "Register",
-          url: "https://northvale-cu.example/webinar",
-        },
-        assets: [img("northvale-webinar-v1.jpg")],
+        assets: [vid("northvale-webinar-v1.mp4", 10)],
+        comments: [{ by: "specialist", at: 7 * D + H, body: "Rate on screen at 0:02 needs the APR wording.", timecodeS: 2, internal: true }],
         decisions: [
           {
             by: "specialist",
             at: 7 * D,
             decision: "changes_requested",
-            note: "Compliance: any rate shown needs the APR disclaimer in the copy.",
+            note: "Compliance: any rate shown needs “APR, OAC” on screen.",
             onBehalfOf: "Sam Okafor",
           },
         ],
@@ -173,15 +160,8 @@ const ITEMS: SeedItem[] = [
         createdAt: 6 * D,
         by: "specialist",
         sentAt: 6 * D - 2 * H,
-        notes: "Added APR and the disclaimer line per compliance.",
-        copy: {
-          primaryText:
-            "Buying your first home? Join Northvale's free webinar and get your questions answered by our mortgage team. *Rates from 4.89% APR, OAC. Rates subject to change.",
-          headline: "Your first home, without the guesswork",
-          cta: "Register",
-          url: "https://northvale-cu.example/webinar",
-        },
-        assets: [img("northvale-webinar-v2.jpg")],
+        notes: "Added “APR, OAC” to the rate card per compliance.",
+        assets: [vid("northvale-webinar-v2.mp4", 10)],
         decisions: [{ by: "admin", at: 5 * D, decision: "approved", note: "Approved by email.", onBehalfOf: "Elena Fischer" }],
       },
     ],
@@ -215,29 +195,15 @@ const ITEMS: SeedItem[] = [
     versions: [{ createdAt: 6 * H, by: "specialist", sentAt: 4 * H, assets: [vid("escarpment-taproom-reel.mp4", 9)] }],
   },
   {
-    id: DEMO_APPROVAL_IDS.escarpmentCarousel,
+    id: DEMO_APPROVAL_IDS.escarpmentBumper,
     clientId: C.escarpment,
-    type: "meta_ad",
-    title: "Harvest Ale launch — carousel",
-    description: "3-card carousel for the launch weekend.",
+    type: "clip",
+    title: "Harvest Ale — 6s bumper",
+    description: "YouTube bumper and Reels opener for the launch weekend.",
     status: "pending",
     dueInDays: -1,
     by: "admin",
-    versions: [
-      {
-        createdAt: 4 * D,
-        by: "admin",
-        sentAt: 3 * D,
-        copy: {
-          primaryText: "Harvest Ale is back for a limited run. Grab a pint at the taproom or a four-pack to go.",
-          headline: "Harvest Ale is back",
-          description: "Limited release · 6.2% ABV",
-          cta: "Learn more",
-          url: "https://escarpment-brewing.example/harvest",
-        },
-        assets: [img("escarpment-harvest-1.jpg"), img("escarpment-harvest-2.jpg"), img("escarpment-harvest-3.jpg")],
-      },
-    ],
+    versions: [{ createdAt: 4 * D, by: "admin", sentAt: 3 * D, assets: [vid("escarpment-harvest-bumper.mp4", 6)] }],
   },
 ];
 
@@ -246,7 +212,7 @@ const versionId = (itemId: string, n: number) =>
   `4${itemId.slice(1, -4)}${itemId.slice(-2)}${String(n).padStart(2, "0")}`;
 
 export async function seedApprovals(db: Db): Promise<{ inserted: boolean }> {
-  const existing = rowsOf(await db.execute(sql`select 1 from approval_items where id = ${DEMO_APPROVAL_IDS.harbourlineAd}`));
+  const existing = rowsOf(await db.execute(sql`select 1 from approval_items where id = ${DEMO_APPROVAL_IDS.harbourlineTestimonial}`));
   if (existing.length > 0) return { inserted: false };
 
   // Demo media ships as static files (public/demo-media); see DEMO_PREFIX in lib/storage.
@@ -335,14 +301,14 @@ export async function seedApprovals(db: Db): Promise<{ inserted: boolean }> {
 
     // A couple of activity entries and notifications so the bell isn't empty.
     await tx.insert(activityLog).values([
-      { clientId: C.harbourline, actorId: U.specialist, module: "approvals", action: "item.sent", entityType: "approval_item", entityId: DEMO_APPROVAL_IDS.harbourlineAd, summary: "Sent “Spring new-patient offer — feed ad” (v1) for client approval", createdAt: ago(1 * D) },
+      { clientId: C.harbourline, actorId: U.specialist, module: "approvals", action: "item.sent", entityType: "approval_item", entityId: DEMO_APPROVAL_IDS.harbourlineTestimonial, summary: "Sent “Patient testimonial — Maria’s first visit” (v1) for client approval", createdAt: ago(1 * D) },
       { clientId: C.harbourline, actorId: U.harbourlineClient, module: "approvals", action: "item.changes_requested", entityType: "approval_item", entityId: DEMO_APPROVAL_IDS.harbourlineClip, summary: "Requested changes to “Dr. Bell — 3 signs you’re overdue for a cleaning” (v1)", createdAt: ago(2 * D) },
-      { clientId: C.northvale, actorId: U.admin, module: "approvals", action: "item.approved", entityType: "approval_item", entityId: DEMO_APPROVAL_IDS.northvaleAd, summary: "Recorded Elena Fischer’s decision: approved — “First-home mortgage webinar — registration ad” (v2)", createdAt: ago(5 * D) },
+      { clientId: C.northvale, actorId: U.admin, module: "approvals", action: "item.approved", entityType: "approval_item", entityId: DEMO_APPROVAL_IDS.northvaleWebinar, summary: "Recorded Elena Fischer’s decision: approved — “First-home webinar — promo reel” (v2)", createdAt: ago(5 * D) },
       { clientId: C.escarpment, actorId: U.specialist, module: "approvals", action: "item.sent", entityType: "approval_item", entityId: DEMO_APPROVAL_IDS.escarpmentReel, summary: "Sent “Taproom tour reel” (v1) for client approval", createdAt: ago(4 * H) },
     ]);
     await tx.insert(notifications).values([
       { userId: U.specialist, clientId: C.harbourline, actorId: U.harbourlineClient, module: "approvals", type: "approval.changes_requested", title: "Priya Shah requested changes to “Dr. Bell — 3 signs you’re overdue for a cleaning”", body: "Shorten the intro and add captions, please.", link: `/c/harbourline-dental/approvals/${DEMO_APPROVAL_IDS.harbourlineClip}`, entityType: "approval_item", entityId: DEMO_APPROVAL_IDS.harbourlineClip, createdAt: ago(2 * D) },
-      { userId: U.harbourlineClient, clientId: C.harbourline, actorId: U.specialist, module: "approvals", type: "approval.requested", title: "Ready for your review: Spring new-patient offer — feed ad", body: "Meta ad · version 1", link: `/c/harbourline-dental/approvals/${DEMO_APPROVAL_IDS.harbourlineAd}`, entityType: "approval_item", entityId: DEMO_APPROVAL_IDS.harbourlineAd, createdAt: ago(1 * D) },
+      { userId: U.harbourlineClient, clientId: C.harbourline, actorId: U.specialist, module: "approvals", type: "approval.requested", title: "Ready for your review: Patient testimonial — Maria’s first visit", body: "Clip / reel · version 1", link: `/c/harbourline-dental/approvals/${DEMO_APPROVAL_IDS.harbourlineTestimonial}`, entityType: "approval_item", entityId: DEMO_APPROVAL_IDS.harbourlineTestimonial, createdAt: ago(1 * D) },
     ]);
   });
   return { inserted: true };

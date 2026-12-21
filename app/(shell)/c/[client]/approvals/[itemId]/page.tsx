@@ -63,7 +63,7 @@ export default async function ApprovalItemPage({
         href={`/c/${client.slug}/approvals`}
         className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-brand-ink"
       >
-        <ArrowLeft className="h-4 w-4" /> Approvals
+        <ArrowLeft className="h-4 w-4" /> Clip approvals
       </Link>
 
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">

@@ -359,6 +359,10 @@ export async function createItem(db: Db, access: Access, clientId: string, input
   assertCan(access, "approvals.manage");
   assertClientAccess(access, clientId);
   const data = itemInputSchema.parse(input);
+  if (data.type !== "clip") {
+    // Meta ads moved to the Meta ad approvals module; existing ones stay viewable here.
+    throw new ApprovalStateError("Meta ads now live in Meta ad approvals.");
+  }
 
   return withAccess(db, access, async (tx) => {
     const [item] = await tx

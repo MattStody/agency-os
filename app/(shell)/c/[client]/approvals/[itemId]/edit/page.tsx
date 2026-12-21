@@ -17,7 +17,7 @@ export default async function EditApprovalPage({ params }: { params: { client: s
   const { item } = d;
   return (
     <>
-      <PageHeader eyebrow={`${client.name} · Approvals`} title="Edit details" />
+      <PageHeader eyebrow={`${client.name} · Clip approvals`} title="Edit details" />
       <Card>
         <CardContent className="pt-6">
           <ItemForm

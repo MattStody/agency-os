@@ -74,7 +74,7 @@ describe("queue scoping", () => {
 
   it("a client user sees only their own client's non-draft items", async () => {
     const q = await listQueue(t.db, priya());
-    expect(q.map((r) => r.id).sort()).toEqual([A.harbourlineAd, A.harbourlineClip].sort());
+    expect(q.map((r) => r.id).sort()).toEqual([A.harbourlineTestimonial, A.harbourlineClip].sort());
     await expect(listQueue(t.db, priya(), { clientId: northvale })).rejects.toBeInstanceOf(ForbiddenError);
   });
 
@@ -87,9 +87,9 @@ describe("queue scoping", () => {
   });
 
   it("a client user can't open another client's item, or a draft", async () => {
-    await expect(getItemDetail(t.db, priya(), northvale, A.northvaleAd)).rejects.toBeInstanceOf(ForbiddenError);
+    await expect(getItemDetail(t.db, priya(), northvale, A.northvaleWebinar)).rejects.toBeInstanceOf(ForbiddenError);
     // Same client id, foreign item id → not found, never someone else's data.
-    await expect(getItemDetail(t.db, priya(), harbourline, A.northvaleAd)).rejects.toThrow(/not found/);
+    await expect(getItemDetail(t.db, priya(), harbourline, A.northvaleWebinar)).rejects.toThrow(/not found/);
     await expect(getItemDetail(t.db, restrictedTeamAccess([northvale]), northvale, A.northvaleClip)).resolves.toBeTruthy();
   });
 
@@ -118,7 +118,7 @@ describe("client user write limits", () => {
   it("can't edit anything but status, even on a pending item", async () => {
     await expectDbError(
       withAccess(t.db, priya(), (tx) =>
-        tx.execute(sql`update approval_items set title = 'Hacked', status = 'approved' where id = ${A.harbourlineAd}`)
+        tx.execute(sql`update approval_items set title = 'Hacked', status = 'approved' where id = ${A.harbourlineTestimonial}`)
       ),
       /only change approval status/
     );
@@ -135,8 +135,8 @@ describe("client user write limits", () => {
   });
 
   it("comments are always client-visible, whatever the client sends", async () => {
-    const { id } = await addComment(t.db, priya(), harbourline, A.harbourlineAd, { body: "Looks great", isInternal: true });
-    const d = await getItemDetail(t.db, team(), harbourline, A.harbourlineAd);
+    const { id } = await addComment(t.db, priya(), harbourline, A.harbourlineTestimonial, { body: "Looks great", isInternal: true });
+    const d = await getItemDetail(t.db, team(), harbourline, A.harbourlineTestimonial);
     expect(d.comments.find((c) => c.id === id)?.isInternal).toBe(false);
   });
 
@@ -163,7 +163,7 @@ describe("uploads", () => {
   });
 
   it("rejects unsupported and oversized files", async () => {
-    const draft = await createItem(t.db, team(), escarpment, { type: "meta_ad", title: "Size test" });
+    const draft = await createItem(t.db, team(), escarpment, { type: "clip", title: "Size test" });
     await expect(
       createAssetUpload(t.db, team(), escarpment, draft.id, { name: "a.svg", type: "image/svg+xml", size: 10 })
     ).rejects.toThrow();
@@ -242,17 +242,18 @@ describe("review workflow", () => {
     expect(d.decisions.at(-1)).toMatchObject({ onBehalfOf: "Chris Dunn", userName: "Jordan Lee", userIsStaff: true });
   });
 
-  it("ad copy is required before an ad goes out", async () => {
-    const ad = await createItem(t.db, team(), escarpment, { type: "meta_ad", title: "No copy yet" });
-    await upload(team(), escarpment, ad.id, "image/png", 512);
-    await expect(sendForApproval(t.db, team(), escarpment, ad.id)).rejects.toThrow(/ad copy/);
+  it("new Meta ads are refused here (they live in Meta ad approvals), and a clip needs a video", async () => {
+    await expect(createItem(t.db, team(), escarpment, { type: "meta_ad", title: "Old habit" })).rejects.toThrow(/Meta ad approvals/);
+    const clip = await createItem(t.db, team(), escarpment, { type: "clip", title: "Still only" });
+    await upload(team(), escarpment, clip.id, "image/png", 512);
+    await expect(sendForApproval(t.db, team(), escarpment, clip.id)).rejects.toThrow(/needs a video/);
   });
 
   it("archive hides an item from the default queue; restore returns it to its last state", async () => {
-    await setArchived(t.db, admin(), northvale, A.northvaleAd, true);
-    expect((await listQueue(t.db, admin(), { clientId: northvale })).map((r) => r.id)).not.toContain(A.northvaleAd);
-    await setArchived(t.db, admin(), northvale, A.northvaleAd, false);
-    const d = await getItemDetail(t.db, admin(), northvale, A.northvaleAd);
+    await setArchived(t.db, admin(), northvale, A.northvaleWebinar, true);
+    expect((await listQueue(t.db, admin(), { clientId: northvale })).map((r) => r.id)).not.toContain(A.northvaleWebinar);
+    await setArchived(t.db, admin(), northvale, A.northvaleWebinar, false);
+    const d = await getItemDetail(t.db, admin(), northvale, A.northvaleWebinar);
     expect(d.item.status).toBe("approved");
   });
 

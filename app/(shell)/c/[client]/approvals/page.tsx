@@ -8,7 +8,7 @@ import { can } from "@/lib/permissions";
 import { requireClient } from "@/lib/shell";
 import { listQueue, queueCounts } from "@/modules/approvals/service";
 
-export const metadata = { title: "Approvals" };
+export const metadata = { title: "Clip approvals" };
 
 export default async function ClientApprovalsPage({
   params,
@@ -30,16 +30,16 @@ export default async function ClientApprovalsPage({
     <>
       <PageHeader
         eyebrow={client.name}
-        title="Approvals"
+        title="Clip approvals"
         description={
           access.isInternal
-            ? "Ads and clips waiting on the client, and their history."
-            : "Review ads and clips from Boldly. Approve them or tell us what to change."
+            ? "Video clips and reels waiting on the client, and their history. Meta ads are in Meta ad approvals."
+            : "Review video clips and reels from Boldly. Approve them or tell us what to change."
         }
         actions={
           can(access, "approvals.manage") && (
             <Button asChild>
-              <Link href={`/c/${client.slug}/approvals/new`}>New item</Link>
+              <Link href={`/c/${client.slug}/approvals/new`}>New clip</Link>
             </Button>
           )
         }
