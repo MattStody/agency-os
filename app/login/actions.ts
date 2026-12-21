@@ -2,7 +2,8 @@
 
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { loadAccess } from "@/lib/auth/access";
+import { loadAccess, provisionConfigFromEnv } from "@/lib/auth/access";
+import { requestSignInLink } from "@/lib/auth/magic-link";
 import { DEMO_COOKIE } from "@/lib/auth/constants";
 import { createDemoToken, DEMO_COOKIE_MAX_AGE_S, isDemoLoginEnabled } from "@/lib/auth/demo";
 import { getDb } from "@/lib/db/client";
@@ -55,4 +56,19 @@ export async function signInAsDemoUser(formData: FormData) {
     maxAge: DEMO_COOKIE_MAX_AGE_S,
   });
   redirect(safeNext(String(formData.get("next") ?? "")));
+}
+
+/** Emails a sign-in link. Always lands on the same "check your inbox" screen. */
+export async function requestSignInLinkAction(formData: FormData) {
+  const email = String(formData.get("email") ?? "");
+  const next = safeNext(String(formData.get("next") ?? ""));
+  try {
+    await requestSignInLink(getDb(), email, { next, config: provisionConfigFromEnv() });
+  } catch (e) {
+    console.error("Sign-in link failed:", e);
+    redirect(`/login?error=${encodeURIComponent("We couldn't send the email just now. Try again in a minute.")}`);
+  }
+  const q = new URLSearchParams({ sent: email.trim().toLowerCase() });
+  if (next !== "/") q.set("next", next);
+  redirect(`/login?${q}`);
 }

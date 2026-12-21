@@ -4,11 +4,11 @@ import type { ModuleManifest } from "../types";
 export const portalModule: ModuleManifest = {
   id: "portal",
   name: "Client portal",
-  description: "Invite client users and preview what they see: their own reports and approvals only.",
+  description: "Invite client contacts to sign in and approve their own work. Each sees only their own company.",
   icon: DoorOpen,
   scope: "global",
   section: "admin",
-  status: "planned",
-  requires: "team.manage",
+  status: "live",
+  requires: "portal.manage",
   order: 30,
 };

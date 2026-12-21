@@ -42,7 +42,19 @@ function ContactFields({ contact, idPrefix }: { contact?: ClientContact; idPrefi
   );
 }
 
-function EditContact({ contact, action, removeAction }: { contact: ClientContact; action: FormAction; removeAction: () => Promise<ActionState> }) {
+function EditContact({
+  contact,
+  action,
+  removeAction,
+  hasPortal,
+  inviteAction,
+}: {
+  contact: ClientContact;
+  action: FormAction;
+  removeAction: () => Promise<ActionState>;
+  hasPortal: boolean;
+  inviteAction?: () => Promise<ActionState>;
+}) {
   const [state, formAction] = useFormState(action, initialActionState);
   return (
     <details className="group">
@@ -52,6 +64,7 @@ function EditContact({ contact, action, removeAction }: { contact: ClientContact
             {contact.name}
             {contact.isPrimary && <Badge variant="mint">Primary</Badge>}
             {contact.isApprover && <Badge variant="lavender">Approver</Badge>}
+            {hasPortal && <Badge variant="periwinkle">Portal access</Badge>}
           </span>
           <span className="block truncate text-xs text-muted-foreground">
             {[contact.title, contact.email].filter(Boolean).join(" · ")}
@@ -67,9 +80,16 @@ function EditContact({ contact, action, removeAction }: { contact: ClientContact
             <SubmitButton size="sm">Save contact</SubmitButton>
             <FormMessage state={state} />
           </div>
-          <ActionButton variant="ghost" size="sm" action={removeAction} confirm={`Remove ${contact.name}?`} pendingLabel="Removing…">
-            Remove
-          </ActionButton>
+          <div className="flex items-center gap-1">
+            {inviteAction && (
+              <ActionButton variant="outline" size="sm" action={inviteAction} pendingLabel="Sending…">
+                {hasPortal ? "Resend portal invite" : "Invite to client portal"}
+              </ActionButton>
+            )}
+            <ActionButton variant="ghost" size="sm" action={removeAction} confirm={`Remove ${contact.name}?`} pendingLabel="Removing…">
+              Remove
+            </ActionButton>
+          </div>
         </div>
       </form>
     </details>
@@ -81,11 +101,15 @@ export function ContactsEditor({
   addAction,
   updateActions,
   removeActions,
+  portalEmails,
+  inviteActions,
 }: {
   contacts: ClientContact[];
   addAction: FormAction;
   updateActions: Record<string, FormAction>;
   removeActions: Record<string, () => Promise<ActionState>>;
+  portalEmails?: string[];
+  inviteActions?: Record<string, () => Promise<ActionState>>;
 }) {
   const [state, formAction] = useFormState(addAction, initialActionState);
   const formRef = useRef<HTMLFormElement>(null);
@@ -98,7 +122,14 @@ export function ContactsEditor({
       <div className="divide-y rounded-lg border">
         {contacts.length === 0 && <p className="p-4 text-sm text-muted-foreground">No contacts yet.</p>}
         {contacts.map((c) => (
-          <EditContact key={c.id} contact={c} action={updateActions[c.id]} removeAction={removeActions[c.id]} />
+          <EditContact
+            key={c.id}
+            contact={c}
+            action={updateActions[c.id]}
+            removeAction={removeActions[c.id]}
+            hasPortal={!!c.email && (portalEmails ?? []).includes(c.email)}
+            inviteAction={inviteActions?.[c.id]}
+          />
         ))}
       </div>
       <form ref={formRef} action={formAction} className="space-y-4">

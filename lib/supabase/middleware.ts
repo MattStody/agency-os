@@ -1,6 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { DEMO_COOKIE, PUBLIC_PATHS } from "@/lib/auth/constants";
+import { DEMO_COOKIE, PUBLIC_PATHS, SESSION_COOKIE } from "@/lib/auth/constants";
 
 type CookieToSet = { name: string; value: string; options: CookieOptions };
 
@@ -14,7 +14,7 @@ export async function updateSession(request: NextRequest) {
   const path = request.nextUrl.pathname;
   const isPublic = PUBLIC_PATHS.some((p) => path === p || path.startsWith(`${p}/`));
 
-  let signedIn = request.cookies.has(DEMO_COOKIE);
+  let signedIn = request.cookies.has(DEMO_COOKIE) || request.cookies.has(SESSION_COOKIE);
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;

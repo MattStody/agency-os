@@ -16,6 +16,8 @@ import {
   updateContactAction,
 } from "@/modules/core/actions";
 import { getClientDetail } from "@/modules/core/service";
+import { inviteContactAction } from "@/modules/portal/actions";
+import { portalEmailsForClient } from "@/modules/portal/service";
 
 export const metadata = { title: "Client settings" };
 
@@ -29,6 +31,8 @@ export default async function ClientSettingsPage({
   const { access, client } = await requireClient(params.client);
   if (!can(access, "clients.edit")) notFound();
   const { channels, contacts } = await getClientDetail(getDb(), access, client.id);
+  const canInvite = can(access, "portal.manage");
+  const portalEmails = canInvite ? await portalEmailsForClient(getDb(), access, client.id) : [];
   const id = client.id;
 
   return (
@@ -72,7 +76,7 @@ export default async function ClientSettingsPage({
         <Card>
           <CardHeader>
             <CardTitle>Contacts</CardTitle>
-            <CardDescription>Approvers can sign off on ads and clips once Approvals is live.</CardDescription>
+            <CardDescription>Invite approvers to the client portal so they can sign off on ads and clips themselves.</CardDescription>
           </CardHeader>
           <CardContent>
             <ContactsEditor
@@ -80,6 +84,14 @@ export default async function ClientSettingsPage({
               addAction={addContactAction.bind(null, id)}
               updateActions={Object.fromEntries(contacts.map((c) => [c.id, updateContactAction.bind(null, id, c.id)]))}
               removeActions={Object.fromEntries(contacts.map((c) => [c.id, removeContactAction.bind(null, id, c.id)]))}
+              portalEmails={portalEmails}
+              inviteActions={
+                canInvite
+                  ? Object.fromEntries(
+                      contacts.filter((c) => c.email).map((c) => [c.id, inviteContactAction.bind(null, id, c.email!, c.name, c.title)])
+                    )
+                  : undefined
+              }
             />
           </CardContent>
         </Card>

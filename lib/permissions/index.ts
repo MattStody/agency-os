@@ -11,6 +11,7 @@ export const PERMISSIONS = [
   "team.view",
   "team.manage",
   "tools.use", // internal tools (global modules)
+  "portal.manage", // invite / remove client portal users
   "approvals.view",
   "approvals.manage", // create / upload / archive items
   "approvals.decide", // approve / request changes
@@ -25,6 +26,7 @@ const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     "activity.view",
     "team.view",
     "tools.use",
+    "portal.manage",
     "approvals.view",
     "approvals.manage",
     "approvals.decide",

@@ -49,7 +49,7 @@ export type ProvisionResult =
  */
 export async function provisionOnSignIn(
   db: Db,
-  profile: { authUserId: string; email: string; name?: string | null; avatarUrl?: string | null },
+  profile: { authUserId?: string | null; email: string; name?: string | null; avatarUrl?: string | null },
   config: ProvisionConfig
 ): Promise<ProvisionResult> {
   const email = profile.email.trim().toLowerCase();
@@ -59,14 +59,14 @@ export async function provisionOnSignIn(
     const [existing] = await tx
       .select()
       .from(users)
-      .where(or(eq(users.authUserId, profile.authUserId), eq(users.email, email)));
+      .where(profile.authUserId ? or(eq(users.authUserId, profile.authUserId), eq(users.email, email)) : eq(users.email, email));
 
     if (existing) {
       if (!existing.isActive) return { ok: false, reason: "This account has been deactivated." };
       await tx
         .update(users)
         .set({
-          authUserId: profile.authUserId,
+          ...(profile.authUserId ? { authUserId: profile.authUserId } : {}),
           name: existing.name ?? profile.name ?? null,
           avatarUrl: profile.avatarUrl ?? existing.avatarUrl,
           lastSignInAt: new Date(),
@@ -78,14 +78,14 @@ export async function provisionOnSignIn(
     }
 
     if (!config.allowedDomains.includes(domain)) {
-      return { ok: false, reason: "This Google account isn't authorised for Boldly OS." };
+      return { ok: false, reason: "This account isn't authorised for Boldly OS." };
     }
 
     const [user] = await tx
       .insert(users)
       .values({
         email,
-        authUserId: profile.authUserId,
+        authUserId: profile.authUserId ?? null,
         name: profile.name ?? null,
         avatarUrl: profile.avatarUrl ?? null,
         lastSignInAt: new Date(),

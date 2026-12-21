@@ -160,6 +160,19 @@ and every client's reviews at `/tools/meta-ads`).
 **Clip approvals** (the Approvals module) handles video clips and reels. New Meta ads are always made in
 Meta ad approvals; any older Meta-ad items in Clip approvals stay viewable.
 
+### Sign-in & client portal
+
+- **Email links for everyone.** Enter an email on `/login` and get a one-time link (30 minutes).
+  Links open a confirm page that needs one click, so email scanners can't use them up. Only token
+  hashes are stored; requests are rate-limited and the response never reveals who has an account.
+  Staff-domain emails (`ALLOWED_EMAIL_DOMAINS`) are added as team members on first sign-in.
+- **Google sign-in** is optional (`GOOGLE_SIGN_IN=true` once the Supabase Google provider is set up).
+- **Inviting clients:** Admin → **Client portal**, or **Invite to client portal** on a contact in client
+  settings. They get a 7-day invite link; after that they sign in with their email. Removing access
+  takes effect on their next click.
+- **What clients see:** a home screen of what's waiting for their review, plus Meta ad approvals and
+  Clip approvals for their own company only. No internal notes, drafts, settings or admin.
+
 ### Roles
 
 | Permission | Admin | Team | Client user |
@@ -180,7 +193,7 @@ Defined in `lib/permissions/index.ts`.
 - **Phase 1 — Core shell:** done.
 - **Phase 2 — Approvals:** done.
 - **Meta ad approvals** (ported from the standalone Ad Review tool): done.
-- **Phase 3 — Client portal:** next (client invitations, email sign-in links, portal-only layout).
+- **Phase 3 — Client portal:** done (email sign-in links, client invitations, client home).
 - Reporting, Tasks, Invoicing: nav stubs only.
 
 Branding uses the palette/fonts from the Boldly site (Newsreader + Inter; deep teal `#012F37`,

@@ -9,10 +9,16 @@ import { can, type Access, type Permission } from "@/lib/permissions";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient as createSupabase } from "@/lib/supabase/server";
 import { loadAccess } from "./access";
-import { DEMO_COOKIE } from "./constants";
+import { DEMO_COOKIE, SESSION_COOKIE } from "./constants";
 import { isDemoLoginEnabled, verifyDemoToken } from "./demo";
+import { verifySessionToken } from "./session-token";
 
 async function resolveUserId(): Promise<string | null> {
+  const sessionToken = cookies().get(SESSION_COOKIE)?.value;
+  if (sessionToken && process.env.AUTH_SECRET) {
+    const userId = verifySessionToken(sessionToken);
+    if (userId) return userId;
+  }
   if (isDemoLoginEnabled()) {
     const demoUserId = verifyDemoToken(cookies().get(DEMO_COOKIE)?.value);
     if (demoUserId) return demoUserId;

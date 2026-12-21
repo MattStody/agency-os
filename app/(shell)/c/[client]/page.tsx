@@ -1,6 +1,7 @@
 import { ExternalLink, Mail, Phone } from "lucide-react";
 import Link from "next/link";
 import { ActivityFeed } from "@/components/core/activity-feed";
+import { ClientHome } from "@/components/portal/client-home";
 import { CHANNEL_LABELS, StatusBadge } from "@/components/core/labels";
 import { EmptyState, PageHeader, SectionTitle } from "@/components/shell/page-header";
 import { Badge } from "@/components/ui/badge";
@@ -23,6 +24,8 @@ export async function generateMetadata({ params }: { params: { client: string } 
 
 export default async function ClientOverviewPage({ params }: { params: { client: string } }) {
   const { access, client } = await requireClient(params.client);
+  // Client users get a focused review inbox instead of the internal profile.
+  if (!access.isInternal) return <ClientHome access={access} client={client} />;
   const db = getDb();
   const { channels, contacts } = await getClientDetail(db, access, client.id);
   const activity = can(access, "activity.view")
