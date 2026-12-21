@@ -12,7 +12,7 @@ const badgeVariants = cva(
         outline: "text-foreground",
         mint: "border-transparent bg-emerald-50 text-emerald-800",
         lavender: "border-transparent bg-violet-50 text-violet-800",
-        periwinkle: "border-transparent bg-blue-50 text-blue-800",
+        periwinkle: "border-transparent bg-accent text-primary",
         muted: "border-transparent bg-secondary text-muted-foreground",
         warning: "border-transparent bg-amber-50 text-amber-800",
       },

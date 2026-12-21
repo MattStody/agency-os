@@ -65,7 +65,7 @@ export default async function ClientOverviewPage({ params }: { params: { client:
       {approvals && approvals.pending + approvals.changes_requested > 0 && (
         <Link
           href={`/c/${client.slug}/approvals${access.isInternal ? "" : "?status=pending"}`}
-          className="mb-8 flex items-center justify-between gap-4 rounded-xl border border-primary/40 bg-primary/10 px-5 py-4 transition hover:border-primary"
+          className="mb-8 flex items-center justify-between gap-4 rounded-lg bg-accent px-5 py-3.5 transition hover:bg-accent/70"
         >
           <span className="text-sm text-foreground">
             {access.isInternal ? (
