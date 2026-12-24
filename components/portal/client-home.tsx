@@ -103,7 +103,7 @@ function RowList({ rows, cta }: { rows: Row[]; cta?: boolean }) {
       {rows.map((r) => {
         const Icon = r.kind === "ads" ? Megaphone : Clapperboard;
         return (
-          <Link key={r.href} href={r.href} className="group flex items-center gap-4 px-4 py-3.5 transition hover:bg-muted/60">
+          <Link key={r.href} href={r.href} className="group flex items-center gap-4 px-4 py-3.5 transition hover:bg-hover">
             <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-md bg-muted text-primary">
               {r.thumb ? (
                 r.thumb.type === "image" ? (
@@ -121,7 +121,7 @@ function RowList({ rows, cta }: { rows: Row[]; cta?: boolean }) {
               <p className="mt-0.5 text-xs text-muted-foreground">{r.detail}</p>
             </div>
             {cta ? (
-              <Badge variant="periwinkle" className="shrink-0">
+              <Badge variant="pending" className="shrink-0">
                 Review
               </Badge>
             ) : (

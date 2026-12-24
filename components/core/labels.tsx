@@ -1,10 +1,10 @@
 import { Badge } from "@/components/ui/badge";
 import type { ClientStatus } from "@/lib/db/schema";
 
-const STATUS: Record<ClientStatus, { label: string; variant: "mint" | "muted" | "warning" | "lavender" }> = {
-  active: { label: "Active", variant: "mint" },
-  prospect: { label: "Prospect", variant: "lavender" },
-  paused: { label: "Paused", variant: "warning" },
+const STATUS: Record<ClientStatus, { label: string; variant: "status" | "muted" | "warn" | "violet" }> = {
+  active: { label: "Active", variant: "status" },
+  prospect: { label: "Prospect", variant: "violet" },
+  paused: { label: "Paused", variant: "warn" },
   archived: { label: "Archived", variant: "muted" },
 };
 

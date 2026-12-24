@@ -66,13 +66,13 @@ export default async function ApprovalItemPage({
         <ArrowLeft className="h-4 w-4" /> Clip approvals
       </Link>
 
-      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <div className="mb-2 flex flex-wrap items-center gap-3">
             <TypeLabel type={item.type} />
             <span className="text-xs text-muted-foreground">Version {current.versionNo}</span>
           </div>
-          <h1 className="text-2xl font-bold leading-tight text-foreground">{item.title}</h1>
+          <h1 className="text-[34px] font-bold leading-[1.15] tracking-[-0.02em] text-ink">{item.title}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
             <ApprovalStatusBadge status={item.status} clientView={!internal} />
             <span className="text-muted-foreground">
@@ -105,7 +105,7 @@ export default async function ApprovalItemPage({
         )}
       </div>
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+      <div className="grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1fr)_380px]">
         {/* Preview */}
         <section className="min-w-0">
           {d.versions.length > 1 && (
@@ -116,7 +116,7 @@ export default async function ApprovalItemPage({
                   href={v.id === current.id ? "?" : `?v=${v.versionNo}`}
                   className={cn(
                     "rounded-full border px-3 py-1 text-xs transition",
-                    v.id === shown.id ? "border-primary bg-primary text-white" : "bg-white hover:border-input"
+                    v.id === shown.id ? "border-primary bg-primary text-white" : "bg-surface hover:border-input"
                   )}
                 >
                   v{v.versionNo}
@@ -126,17 +126,17 @@ export default async function ApprovalItemPage({
             </nav>
           )}
           {viewingOld && (
-            <p className="mb-4 rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">
+            <p className="mb-4 rounded-lg bg-warn-bg px-3 py-2 text-sm text-warn-ink">
               You&rsquo;re viewing version {shown.versionNo}. <Link href="?" className="font-medium underline">Go to the current version</Link>
             </p>
           )}
           {shown.notes && (
-            <p className="mb-4 rounded-md border bg-white px-3 py-2 text-sm">
+            <p className="mb-4 rounded-md border bg-surface px-3 py-2 text-sm">
               <span className="font-medium">What changed in v{shown.versionNo}:</span> {shown.notes}
             </p>
           )}
 
-          <div className="rounded-2xl bg-[#E4E6EB] px-4 py-8 sm:px-8">
+          <div className="rounded-2xl bg-tile px-4 py-8 sm:px-8">
             {item.type === "meta_ad" ? (
               <MetaAdPreview pageName={client.name} copy={shown.copy} assets={shown.assets} />
             ) : (
@@ -177,19 +177,19 @@ export default async function ApprovalItemPage({
           <StatusCard>
             {item.status === "pending" && can(access, "approvals.decide") && (
               <>
-                <CardTitle className="text-lg">{internal ? "Waiting on the client" : "Your decision"}</CardTitle>
+                <CardTitle>{internal ? "Waiting on the client" : "Your decision"}</CardTitle>
                 <DecisionForm action={bind(act.decideAction)} approvers={d.approvers} internal={internal} />
               </>
             )}
             {item.status === "draft" && manage && (
               <>
-                <CardTitle className="text-lg">Ready to send?</CardTitle>
+                <CardTitle>Ready to send?</CardTitle>
                 <SendForm action={bind(act.sendForApprovalAction)} disabledReason={sendBlocker} />
               </>
             )}
             {(item.status === "changes_requested" || item.status === "approved") && (
               <>
-                <CardTitle className="text-lg">{item.status === "approved" ? "Approved" : "Changes requested"}</CardTitle>
+                <CardTitle>{item.status === "approved" ? "Approved" : "Changes requested"}</CardTitle>
                 <LatestDecision d={d.decisions.at(-1)} />
                 {manage && <NewVersionForm action={bind(act.createVersionAction)} nextNo={current.versionNo + 1} />}
               </>
@@ -201,7 +201,7 @@ export default async function ApprovalItemPage({
 
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg">Comments</CardTitle>
+              <CardTitle>Comments</CardTitle>
             </CardHeader>
             <CardContent>
               <CommentThread
@@ -222,7 +222,7 @@ export default async function ApprovalItemPage({
 
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-lg">History</CardTitle>
+              <CardTitle>History</CardTitle>
             </CardHeader>
             <CardContent>
               <ApprovalHistory versions={d.versions} decisions={d.decisions} />

@@ -23,7 +23,7 @@ export function ReviewList({ rows, showClient, clientView }: { rows: ReviewListR
           <Link
             key={r.id}
             href={`/c/${r.clientSlug}/meta-ads/${r.id}`}
-            className="flex items-center gap-4 px-4 py-3.5 transition hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none"
+            className="flex items-center gap-4 px-4 py-3.5 transition hover:bg-hover focus-visible:bg-hover focus-visible:outline-none"
           >
             <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-muted">
               {r.thumb &&
@@ -44,20 +44,20 @@ export function ReviewList({ rows, showClient, clientView }: { rows: ReviewListR
                 <span>
                   {r.variantCount} variant{r.variantCount === 1 ? "" : "s"}
                 </span>
-                {r.approved > 0 && <span className="text-emerald-700">{r.approved} approved</span>}
-                {r.changes > 0 && <span className="text-red-700">{r.changes} with changes</span>}
+                {r.approved > 0 && <span className="text-success">{r.approved} approved</span>}
+                {r.changes > 0 && <span className="text-danger-ink">{r.changes} with changes</span>}
                 {r.publishedAt && <span>Published {dateFmt.format(r.publishedAt)}</span>}
               </div>
             </div>
             <div className="w-40 text-right">
               {clientView ? (
-                waiting > 0 ? <Badge variant="periwinkle">{waiting} to review</Badge> : <Badge variant="mint">Reviewed</Badge>
+                waiting > 0 ? <Badge variant="pending">{waiting} to review</Badge> : <Badge variant="status">Reviewed</Badge>
               ) : r.status === "draft" ? (
                 <Badge variant="muted">Draft</Badge>
               ) : r.status === "archived" ? (
                 <Badge variant="muted">Archived</Badge>
               ) : (
-                <Badge variant="periwinkle">Published</Badge>
+                <Badge variant="pending">Published</Badge>
               )}
             </div>
           </Link>

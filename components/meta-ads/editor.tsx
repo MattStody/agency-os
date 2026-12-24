@@ -321,7 +321,7 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
     <div>
       {/* Toolbar */}
       <div className="sticky top-0 z-20 -mx-4 mb-6 flex flex-wrap items-center justify-between gap-3 border-b bg-background/95 px-4 py-3 backdrop-blur sm:-mx-8 sm:px-8">
-        <span className={cn("text-sm", save === "error" ? "text-destructive" : unpublished ? "font-medium text-amber-700" : "text-muted-foreground")}>
+        <span className={cn("text-sm", save === "error" ? "text-destructive" : unpublished ? "font-medium text-warn-ink" : "text-muted-foreground")}>
           {saveLabel}
         </span>
         <div className="flex flex-wrap gap-2">
@@ -349,7 +349,7 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
 
       {mode === "preview" ? (
         <div>
-          <p className="mb-5 rounded-md bg-amber-50 px-4 py-2 text-center text-sm font-medium text-amber-900">
+          <p className="mb-5 rounded-lg bg-warn-bg px-4 py-2 text-center text-sm font-medium text-warn-ink">
             Previewing what {clientName} will see after you publish
           </p>
           <ClientReview
@@ -375,7 +375,7 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
                   <Input id="r-page" value={review.pageName} onChange={(e) => patchReview({ pageName: e.target.value })} />
                 </Field>
                 <Field label="Logo" className="w-[110px]">
-                  <label className="flex h-9 cursor-pointer items-center justify-center rounded-md border bg-white text-sm font-medium hover:bg-accent">
+                  <label className="flex h-9 cursor-pointer items-center justify-center rounded-md border bg-surface text-sm font-medium hover:bg-accent">
                     {logoUrl ? "Replace" : "Upload"}
                     <input type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={(e) => void handleFile(e.target.files?.[0], "logo")} />
                   </label>
@@ -405,7 +405,7 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
                     }}
                     className={cn(
                       "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-semibold transition",
-                      x.id === v.id ? "border-primary bg-primary text-white" : "bg-white hover:border-input"
+                      x.id === v.id ? "border-primary bg-primary text-white" : "bg-surface hover:border-input"
                     )}
                   >
                     <span className={cn("h-2 w-2 rounded-full", STATUS_DOT[x.status])} />
@@ -436,7 +436,7 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
 
               <p className="mb-1.5 mt-4 text-[13px] font-medium">Creative</p>
               <label
-                className="block cursor-pointer rounded-lg border-2 border-dashed border-slate-300 px-4 py-4 text-center text-sm text-muted-foreground transition hover:border-brand-sea"
+                className="block cursor-pointer rounded-lg border-2 border-dashed border-control px-4 py-4 text-center text-sm text-muted-foreground transition hover:border-brand"
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={(e) => {
                   e.preventDefault();
@@ -454,7 +454,7 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
               ) : (
                 <div className="mt-3">
                   <p className="mb-1.5 text-[13px] font-medium">Feed crop</p>
-                  <div className="inline-flex overflow-hidden rounded-lg border bg-white">
+                  <div className="inline-flex overflow-hidden rounded-lg border bg-surface">
                     {RATIOS.map(([k, l]) => (
                       <button
                         key={k}
@@ -503,15 +503,15 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
               <div className="flex gap-1.5">
                 {(
                   [
-                    ["draft", "None", "border-gray-400 bg-gray-100"],
-                    ["approved", "Approved", "border-emerald-600 bg-emerald-100 text-emerald-900"],
-                    ["changes", "Changes", "border-red-600 bg-red-100 text-red-900"],
+                    ["draft", "None", "border-control bg-chip"],
+                    ["approved", "Approved", "border-brand bg-brand-tint text-brand"],
+                    ["changes", "Changes", "border-danger-ink bg-danger-dot/15 text-danger-ink"],
                   ] as [VariantStatus, string, string][]
                 ).map(([k, l, on]) => (
                   <button
                     key={k}
                     onClick={() => patchVariant(v.id, { status: k }, true)}
-                    className={cn("flex-1 rounded-lg border bg-white py-2 text-xs font-semibold", v.status === k && on)}
+                    className={cn("flex-1 rounded-lg border bg-surface py-2 text-xs font-semibold", v.status === k && on)}
                   >
                     {l}
                   </button>
@@ -521,12 +521,12 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
               <div className="mt-4 space-y-1.5">
                 {flags.length ? (
                   flags.map((f) => (
-                    <p key={f} className="rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-2 text-xs text-amber-900">
+                    <p key={f} className="rounded-lg bg-warn-bg px-2.5 py-2 text-xs text-warn-ink">
                       ⚠ {f}
                     </p>
                   ))
                 ) : (
-                  <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-2 text-xs text-emerald-900">✓ No length or common policy issues spotted.</p>
+                  <p className="rounded-lg bg-brand-tint px-2.5 py-2 text-xs text-brand">✓ No length or common policy issues spotted.</p>
                 )}
               </div>
             </Panel>
@@ -536,7 +536,7 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
 
           {/* Previews */}
           <div className="min-w-0">
-            <div className="sticky top-20 rounded-xl border bg-white p-4">
+            <div className="sticky top-20 rounded-xl border bg-surface p-4">
               <AdPreviews key={v.id} pageName={review.pageName} logoUrl={logoUrl} v={v} />
             </div>
           </div>
@@ -580,7 +580,7 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border bg-white p-4">
+    <section className="rounded-xl border bg-surface p-4">
       <h2 className="mb-3 text-[15px] font-semibold text-foreground">{title}</h2>
       {children}
     </section>
@@ -590,8 +590,8 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
 function Count({ len, limit, hint }: { len: number; limit: { soft: number; hard: number }; hint: string }) {
   const tone = lengthTone(len, limit);
   return (
-    <div className="mt-1 flex justify-between text-[11px] text-muted-foreground">
-      <span className={cn(tone === "bad" && "font-semibold text-red-700", tone === "warn" && "font-semibold text-amber-700")}>{len} chars</span>
+    <div className="mt-1 flex justify-between text-xs text-muted-foreground">
+      <span className={cn(tone === "bad" && "font-semibold text-danger-ink", tone === "warn" && "font-semibold text-warn-ink")}>{len} chars</span>
       <span>{hint}</span>
     </div>
   );
@@ -607,7 +607,7 @@ function VariantHistory({ decisions }: { decisions: DecisionRow[] }) {
         {decisions.map((d) => (
           <li key={d.id} className="text-sm">
             <p>
-              <span className={cn("mr-1.5 inline-block h-2 w-2 rounded-full", d.decision === "approved" ? "bg-emerald-600" : "bg-red-600")} />
+              <span className={cn("mr-1.5 inline-block h-2 w-2 rounded-full", d.decision === "approved" ? "bg-success" : "bg-danger-dot")} />
               <span className="font-medium text-foreground">{d.onBehalfOf ?? d.userName ?? "Client"}</span>{" "}
               {d.decision === "approved" ? "approved" : "requested changes"}
             </p>

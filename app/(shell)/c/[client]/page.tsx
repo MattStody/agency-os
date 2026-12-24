@@ -65,34 +65,34 @@ export default async function ClientOverviewPage({ params }: { params: { client:
       {approvals && approvals.pending + approvals.changes_requested > 0 && (
         <Link
           href={`/c/${client.slug}/approvals${access.isInternal ? "" : "?status=pending"}`}
-          className="mb-8 flex items-center justify-between gap-4 rounded-lg bg-accent px-5 py-3.5 transition hover:bg-accent/70"
+          className="mb-7 flex items-center justify-between gap-4 rounded-xl bg-banner px-6 py-[18px] text-base transition hover:bg-brand-tint"
         >
           <span className="text-sm text-foreground">
             {access.isInternal ? (
               <>
-                <strong className="font-semibold">{approvals.pending}</strong> awaiting the client ·{" "}
-                <strong className="font-semibold">{approvals.changes_requested}</strong> with changes requested
+                <strong className="font-bold">{approvals.pending}</strong> awaiting the client ·{" "}
+                <strong className="font-bold">{approvals.changes_requested}</strong> with changes requested
               </>
             ) : approvals.pending > 0 ? (
               <>
-                <strong className="font-semibold">{approvals.pending}</strong> item{approvals.pending === 1 ? "" : "s"} waiting for your review
+                <strong className="font-bold">{approvals.pending}</strong> item{approvals.pending === 1 ? "" : "s"} waiting for your review
               </>
             ) : (
               "Boldly is working on your requested changes."
             )}
           </span>
-          <span className="text-sm font-medium text-foreground">Open approvals →</span>
+          <span className="font-semibold text-brand">Open approvals →</span>
         </Link>
       )}
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="space-y-8">
+      <div className="grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="space-y-7">
           <section>
             <SectionTitle>Services</SectionTitle>
             {client.services.length ? (
               <div className="flex flex-wrap gap-2">
                 {client.services.map((s) => (
-                  <Badge key={s} variant="periwinkle" className="px-3 py-1 text-[13px] font-normal">
+                  <Badge key={s} variant="tag">
                     {s}
                   </Badge>
                 ))}
@@ -119,9 +119,9 @@ export default async function ClientOverviewPage({ params }: { params: { client:
                   <TBody>
                     {channels.map((ch) => (
                       <TR key={ch.id}>
-                        <TD className="font-medium text-foreground">{CHANNEL_LABELS[ch.channel]}</TD>
+                        <TD className="font-semibold text-ink">{CHANNEL_LABELS[ch.channel]}</TD>
                         <TD className="text-muted-foreground">{ch.label ?? "—"}</TD>
-                        <TD className="text-right font-mono text-[12.5px] text-primary">{ch.externalAccountId}</TD>
+                        <TD className="text-right tabular-nums text-ink-2">{ch.externalAccountId}</TD>
                       </TR>
                     ))}
                   </TBody>
@@ -140,10 +140,10 @@ export default async function ClientOverviewPage({ params }: { params: { client:
                     <Link
                       key={m.id}
                       href={`/c/${client.slug}/${m.path}`}
-                      className="flex items-start gap-3 rounded-xl border bg-card p-4 transition hover:border-input"
+                      className="flex items-start gap-3 rounded-xl border bg-card p-[18px] transition hover:border-control hover:bg-hover/40"
                     >
-                      <span className="rounded-lg bg-muted p-2 text-primary">
-                        <Icon className="h-4 w-4" />
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-tile text-brand">
+                        <Icon className="h-[18px] w-[18px]" />
                       </span>
                       <span className="min-w-0">
                         <span className="flex items-center gap-2 text-sm font-medium text-foreground">
@@ -160,7 +160,7 @@ export default async function ClientOverviewPage({ params }: { params: { client:
           )}
         </div>
 
-        <div className="space-y-8">
+        <div className="space-y-7">
           <section>
             <SectionTitle>Contacts</SectionTitle>
             <Card className="divide-y">
@@ -170,8 +170,8 @@ export default async function ClientOverviewPage({ params }: { params: { client:
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-sm font-medium text-foreground">{ct.name}</p>
                     <div className="flex gap-1">
-                      {ct.isPrimary && <Badge variant="mint">Primary</Badge>}
-                      {ct.isApprover && <Badge variant="lavender">Approver</Badge>}
+                      {ct.isPrimary && <Badge variant="status">Primary</Badge>}
+                      {ct.isApprover && <Badge variant="violet">Approver</Badge>}
                     </div>
                   </div>
                   {ct.title && <p className="text-xs text-muted-foreground">{ct.title}</p>}

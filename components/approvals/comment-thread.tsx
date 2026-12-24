@@ -62,7 +62,7 @@ export function CommentThread({
                 id={`comment-${c.id}`}
                 className={cn(
                   "scroll-mt-24 rounded-lg border px-3.5 py-3",
-                  c.isInternal ? "border-dashed border-input bg-muted/60" : "bg-white",
+                  c.isInternal ? "border-dashed border-input bg-muted/60" : "bg-surface",
                   c.resolvedAt && "opacity-60"
                 )}
               >
@@ -70,12 +70,12 @@ export function CommentThread({
                   <span className="flex min-w-0 items-center gap-1.5">
                     <span className="truncate font-medium text-foreground">{c.authorName ?? "Someone"}</span>
                     {c.authorIsStaff && (
-                      <span className="rounded bg-secondary px-1.5 py-px text-[11px] font-semibold text-muted-foreground">
+                      <span className="rounded-full bg-chip px-2 py-px text-[12px] font-semibold text-muted-foreground">
                         Boldly
                       </span>
                     )}
                     {c.isInternal && (
-                      <span className="inline-flex items-center gap-0.5 text-[11px] font-medium text-primary">
+                      <span className="inline-flex items-center gap-0.5 text-[12px] font-medium text-brand">
                         <Lock className="h-3 w-3" /> Internal
                       </span>
                     )}
@@ -91,7 +91,7 @@ export function CommentThread({
                       <button
                         type="button"
                         onClick={() => seek(c.timecodeS!)}
-                        className="mr-1.5 inline-flex items-center gap-1 rounded bg-primary/15 px-1.5 py-px align-middle font-mono text-xs text-foreground hover:bg-primary/30"
+                        className="mr-1.5 inline-flex items-center gap-1 rounded bg-primary/15 px-1.5 py-px align-middle tabular-nums text-xs text-foreground hover:bg-primary/30"
                         title="Jump to this moment"
                       >
                         <Clock className="h-3 w-3" /> {formatTimecode(c.timecodeS)}
@@ -99,7 +99,7 @@ export function CommentThread({
                     ) : (
                       <Link
                         href={`?v=${c.versionNo}&t=${c.timecodeS}#comment-${c.id}`}
-                        className="mr-1.5 inline-flex items-center gap-1 rounded bg-muted px-1.5 py-px align-middle font-mono text-xs"
+                        className="mr-1.5 inline-flex items-center gap-1 rounded bg-muted px-1.5 py-px align-middle tabular-nums text-xs"
                         title={`Open version ${c.versionNo} at this moment`}
                       >
                         <Clock className="h-3 w-3" /> {formatTimecode(c.timecodeS)}
@@ -136,7 +136,7 @@ export function CommentThread({
               {hasVideo && (
                 <label className="flex items-center gap-1.5">
                   <input type="checkbox" checked={stamp} onChange={(e) => setStamp(e.target.checked)} className="accent-primary" />
-                  At <span className="font-mono text-foreground">{formatTimecode(currentTime)}</span>
+                  At <span className="tabular-nums text-foreground">{formatTimecode(currentTime)}</span>
                 </label>
               )}
               {isInternal && (
@@ -145,7 +145,7 @@ export function CommentThread({
                 </label>
               )}
             </div>
-            <SubmitButton size="sm" pendingLabel="Posting…">
+            <SubmitButton size="sm" variant="outline" pendingLabel="Posting…">
               Comment
             </SubmitButton>
           </div>

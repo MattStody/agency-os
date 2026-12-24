@@ -70,7 +70,7 @@ export default async function PortalAdminPage() {
                       ) : p.lastSignInAt ? (
                         <span className="text-sm text-muted-foreground">Last signed in {dateFmt.format(p.lastSignInAt)}</span>
                       ) : (
-                        <Badge variant="lavender">Invited{p.invitedAt ? ` ${dateFmt.format(p.invitedAt)}` : ""}</Badge>
+                        <Badge variant="violet">Invited{p.invitedAt ? ` ${dateFmt.format(p.invitedAt)}` : ""}</Badge>
                       )}
                     </TD>
                     <TD className="text-right">

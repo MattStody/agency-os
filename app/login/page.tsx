@@ -39,8 +39,8 @@ export default async function LoginPage({
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-4 py-12">
       <Logo className="mb-6 scale-125" />
-      <div className="w-full max-w-[400px] rounded-lg bg-white p-6 shadow-[0_2px_12px_rgba(0,0,0,0.08)]">
-          <h1 className="text-xl font-bold text-foreground">Sign in to Boldly OS</h1>
+      <div className="w-full max-w-[400px] rounded-xl border bg-surface p-6">
+          <h1 className="text-[26px] font-bold leading-tight tracking-[-0.02em] text-ink">Sign in to Boldly OS</h1>
           <p className="mt-1 text-sm text-muted-foreground">We&rsquo;ll email you a link to sign in. No password needed.</p>
 
           {searchParams.error && (
@@ -96,7 +96,7 @@ export default async function LoginPage({
                       <input type="hidden" name="next" value={next} />
                       <button
                         type="submit"
-                        className="flex w-full items-center justify-between rounded-lg border bg-white px-4 py-2.5 text-left transition hover:bg-muted/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="flex w-full items-center justify-between rounded-lg border bg-surface px-4 py-2.5 text-left transition hover:bg-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <span>
                           <span className="block text-sm font-medium text-foreground">{u.name}</span>

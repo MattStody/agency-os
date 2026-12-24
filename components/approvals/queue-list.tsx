@@ -19,7 +19,7 @@ export function QueueList({ rows, showClient, clientView }: { rows: QueueRow[]; 
         <Link
           key={r.id}
           href={`/c/${r.clientSlug}/approvals/${r.id}`}
-          className="flex items-center gap-4 px-4 py-3.5 transition hover:bg-muted/60 focus-visible:bg-muted/60 focus-visible:outline-none"
+          className="flex items-center gap-4 px-4 py-3.5 transition hover:bg-hover focus-visible:bg-hover focus-visible:outline-none"
         >
           <Thumb row={r} />
           <div className="min-w-0 flex-1">
@@ -36,7 +36,7 @@ export function QueueList({ rows, showClient, clientView }: { rows: QueueRow[]; 
             </div>
           </div>
           <div className="hidden w-28 text-right text-xs sm:block">
-            <p className="text-[11px] text-muted-foreground">Needed by</p>
+            <p className="text-xs text-muted-foreground">Needed by</p>
             <DueDate dueAt={r.dueAt} open={OPEN.includes(r.status)} />
           </div>
           <div className="w-36 text-right">
@@ -63,7 +63,7 @@ function Thumb({ row }: { row: QueueRow }) {
         </>
       )}
       {row.assetCount > 1 && (
-        <span className="absolute left-1 top-1 rounded bg-black/60 px-1 text-[9px] font-medium text-white">{row.assetCount}</span>
+        <span className="absolute left-1 top-1 rounded bg-ink/60 px-1 text-[9px] font-medium text-white">{row.assetCount}</span>
       )}
     </div>
   );
@@ -105,7 +105,7 @@ export function QueueTabs({
           >
             {t.label}
             {t.n !== undefined && t.n > 0 && (
-              <span className={cn("rounded-full px-1.5 text-[11px] tabular-nums", active ? "bg-primary text-white" : "bg-muted")}>{t.n}</span>
+              <span className={cn("rounded-full px-1.5 text-[12px] font-semibold tabular-nums", active ? "bg-brand text-white" : "bg-chip text-muted-foreground")}>{t.n}</span>
             )}
           </Link>
         );

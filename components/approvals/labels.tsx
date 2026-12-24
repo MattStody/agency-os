@@ -4,11 +4,11 @@ import { cn } from "@/lib/utils";
 import type { ApprovalStatus, ApprovalType } from "@/modules/approvals/schema";
 import { STATUS_LABELS, TYPE_LABELS } from "@/modules/approvals/validation";
 
-const VARIANT: Record<ApprovalStatus, "muted" | "periwinkle" | "warning" | "mint"> = {
+const VARIANT: Record<ApprovalStatus, "muted" | "pending" | "warn" | "status"> = {
   draft: "muted",
-  pending: "periwinkle",
-  changes_requested: "warning",
-  approved: "mint",
+  pending: "pending",
+  changes_requested: "warn",
+  approved: "status",
   archived: "muted",
 };
 
@@ -37,7 +37,7 @@ export function DueDate({ dueAt, open }: { dueAt: string | null; open: boolean }
   const overdue = open && dueAt < today;
   const isToday = open && dueAt === today;
   return (
-    <span className={cn("tabular-nums", overdue ? "font-medium text-destructive" : isToday ? "font-medium text-amber-700" : "text-muted-foreground")}>
+    <span className={cn("tabular-nums", overdue ? "font-medium text-destructive" : isToday ? "font-medium text-warn-ink" : "text-muted-foreground")}>
       {isToday ? "Today" : dueFmt.format(d)}
       {overdue && " · overdue"}
     </span>

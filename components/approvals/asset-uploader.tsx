@@ -102,7 +102,7 @@ export function AssetUploader({ accept, assets, createUpload, register, removeAc
   return (
     <div className="space-y-3">
       {assets.length > 0 && (
-        <ul className="divide-y rounded-lg border bg-white">
+        <ul className="divide-y rounded-lg border bg-surface">
           {assets.map((a) => (
             <li key={a.id} className="flex items-center gap-3 px-3 py-2 text-sm">
               {a.kind === "video" ? <Film className="h-4 w-4 text-primary" /> : <ImageIcon className="h-4 w-4 text-primary" />}
@@ -130,7 +130,7 @@ export function AssetUploader({ accept, assets, createUpload, register, removeAc
           void handle(e.dataTransfer.files);
         }}
         className={cn(
-          "flex w-full flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed bg-white/60 px-4 py-6 text-sm text-muted-foreground transition hover:border-input hover:bg-white",
+          "flex w-full flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed bg-surface/60 px-4 py-6 text-sm text-muted-foreground transition hover:border-input hover:bg-surface",
           drag && "border-primary bg-primary/5"
         )}
       >
@@ -150,7 +150,7 @@ export function AssetUploader({ accept, assets, createUpload, register, removeAc
           </div>
           {!j.error && (
             <div className="mt-1 h-1 overflow-hidden rounded bg-muted">
-              <div className="h-full bg-brand-sea transition-all" style={{ width: `${j.progress * 100}%` }} />
+              <div className="h-full bg-brand transition-all" style={{ width: `${j.progress * 100}%` }} />
             </div>
           )}
         </div>

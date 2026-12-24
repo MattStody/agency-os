@@ -40,9 +40,9 @@ export interface ClientReviewProps {
 }
 
 export const STATUS_DOT: Record<VariantStatus, string> = {
-  draft: "bg-gray-400",
-  approved: "bg-emerald-600",
-  changes: "bg-red-600",
+  draft: "bg-muted-foreground",
+  approved: "bg-success",
+  changes: "bg-danger-dot",
 };
 
 const when = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
@@ -57,7 +57,7 @@ export function ClientReview(p: ClientReviewProps) {
   return (
     <div>
       <div className="mb-1 flex items-center gap-3.5">
-        <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-brand-teal text-base font-bold text-white">
+        <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-full bg-brand text-base font-bold text-white">
           {p.logoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={p.logoUrl} alt="" className="h-full w-full object-cover" />
@@ -66,13 +66,13 @@ export function ClientReview(p: ClientReviewProps) {
           )}
         </span>
         <div className="min-w-0">
-          <h2 className="text-xl font-bold leading-tight text-foreground">{p.title}</h2>
+          <h2 className="text-[22px] font-bold leading-tight tracking-[-0.01em] text-ink">{p.title}</h2>
           <p className="text-sm text-muted-foreground">
             {p.pageName} · {p.variants.length} variant{p.variants.length === 1 ? "" : "s"} for review
           </p>
         </div>
       </div>
-      {p.intro.trim() && <div className="mt-4 whitespace-pre-wrap rounded-xl border bg-white px-4 py-3.5 leading-relaxed">{p.intro}</div>}
+      {p.intro.trim() && <div className="mt-4 whitespace-pre-wrap rounded-xl border bg-surface px-4 py-3.5 leading-relaxed">{p.intro}</div>}
 
       <div className="mb-4 mt-6 flex flex-wrap gap-1.5" role="tablist" aria-label="Variants">
         {p.variants.map((x, i) => (
@@ -83,7 +83,7 @@ export function ClientReview(p: ClientReviewProps) {
             onClick={() => setActive(i)}
             className={cn(
               "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-semibold transition",
-              x.id === v.id ? "border-primary bg-primary text-white" : "bg-white hover:border-input"
+              x.id === v.id ? "border-primary bg-primary text-white" : "bg-surface hover:border-input"
             )}
           >
             <span className={cn("h-2 w-2 rounded-full", STATUS_DOT[x.status])} />
@@ -97,10 +97,10 @@ export function ClientReview(p: ClientReviewProps) {
           {v.note.trim() && (
             <div className="mb-4 whitespace-pre-wrap rounded-lg border border-accent bg-accent px-3.5 py-2.5 leading-relaxed">{v.note}</div>
           )}
-          <div className="rounded-2xl bg-[#E4E6EB] px-4 py-6">
+          <div className="rounded-2xl bg-tile px-4 py-6">
             <AdPreviews key={v.id} pageName={p.pageName} logoUrl={p.logoUrl} v={v} />
           </div>
-          <dl className="mt-6 rounded-xl border bg-white p-4 text-sm">
+          <dl className="mt-6 rounded-xl border bg-surface p-4 text-sm">
             <CopyRow label="Primary text" value={v.primaryText} />
             <CopyRow label="Headline" value={v.headline} />
             {v.description && <CopyRow label="Description" value={v.description} />}
@@ -110,7 +110,7 @@ export function ClientReview(p: ClientReviewProps) {
         </div>
 
         <aside className="space-y-4">
-          <div className="rounded-xl border bg-white p-4">
+          <div className="rounded-xl border bg-surface p-4">
             <StatusLine status={v.status} />
             {p.mode !== "preview" && p.decide && (
               <Decide key={v.id} variantId={v.id} status={v.status} decide={p.decide} staff={p.mode === "staff"} approvers={p.approvers ?? []} />
@@ -118,7 +118,7 @@ export function ClientReview(p: ClientReviewProps) {
             {p.mode === "preview" && <p className="mt-2 text-xs text-muted-foreground">Clients approve or request changes here.</p>}
           </div>
           {history.length > 0 && (
-            <div className="rounded-xl border bg-white p-4">
+            <div className="rounded-xl border bg-surface p-4">
               <p className="mb-3 text-[13px] font-semibold text-muted-foreground">History</p>
               <ol className="space-y-3">
                 {history.map((d) => (
@@ -157,9 +157,9 @@ function CopyRow({ label, value }: { label: string; value: string }) {
 
 function StatusLine({ status }: { status: VariantStatus }) {
   if (status === "approved")
-    return <span className="inline-block rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-bold text-emerald-900">✓ Approved</span>;
+    return <span className="inline-block rounded-full bg-brand-tint px-2.5 py-1 text-xs font-semibold text-brand">✓ Approved</span>;
   if (status === "changes")
-    return <span className="inline-block rounded-full bg-red-100 px-2.5 py-1 text-xs font-bold text-red-900">Changes requested</span>;
+    return <span className="inline-block rounded-full bg-danger-dot/15 px-2.5 py-1 text-xs font-semibold text-danger-ink">Changes requested</span>;
   return <span className="text-sm font-medium text-foreground">Waiting for review</span>;
 }
 

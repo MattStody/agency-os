@@ -40,8 +40,8 @@ export function ApprovalHistory({ versions, decisions }: { versions: VersionView
         <li key={i} className="relative">
           <span
             className={cn(
-              "absolute -left-[25px] top-1.5 h-2 w-2 rounded-full ring-4 ring-card",
-              e.tone === "approved" ? "bg-emerald-600" : e.tone === "changes" ? "bg-amber-600" : e.tone === "sent" ? "bg-primary" : "bg-muted-foreground"
+              "absolute -left-[25px] top-[7px] h-[9px] w-[9px] rounded-full ring-4 ring-card",
+              e.tone === "approved" ? "bg-success" : e.tone === "changes" ? "bg-warn-ink" : e.tone === "sent" ? "bg-brand" : "bg-muted-foreground"
             )}
           />
           <p className="text-sm">{e.text}</p>

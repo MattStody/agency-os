@@ -196,6 +196,5 @@ Defined in `lib/permissions/index.ts`.
 - **Phase 3 — Client portal:** done (email sign-in links, client invitations, client home).
 - Reporting, Tasks, Invoicing: nav stubs only.
 
-The UI is minimal and flat (Meta-style): Inter only, light-gray page `#F0F2F5`, white sidebar and
-cards, gray secondary buttons, and Boldly teal `#0F4A54` as the single accent. The wordmark in
+The visual system (Instrument Sans, colour tokens, type scale, shapes) is in `docs/DESIGN.md`. The wordmark in
 `components/brand/logo.tsx` is a placeholder until the official logo file is added.

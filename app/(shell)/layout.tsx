@@ -33,7 +33,7 @@ export default async function ShellLayout({ children }: { children: React.ReactN
         unread={unread}
       />
       <main className="md:pl-[264px]">
-        <div className="mx-auto max-w-[1180px] px-4 py-8 sm:px-8 md:py-12">{children}</div>
+        <div className="mx-auto max-w-[1260px] px-4 py-8 sm:px-8 md:p-10">{children}</div>
       </main>
     </div>
   );

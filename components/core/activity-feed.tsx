@@ -34,8 +34,8 @@ export function ActivityFeed({
           <ol className="relative space-y-3 border-l border-border pl-5">
             {g.rows.map((e) => (
               <li key={e.id} className="relative">
-                <span className="absolute -left-[25px] top-1.5 h-2 w-2 rounded-full bg-brand-sea ring-4 ring-card" />
-                <p className="text-sm text-foreground">{e.summary}</p>
+                <span className="absolute -left-[25px] top-[7px] h-[9px] w-[9px] rounded-full bg-brand ring-4 ring-card" />
+                <p className="text-sm font-medium text-ink">{e.summary}</p>
                 <p className="mt-0.5 text-xs text-muted-foreground">
                   {e.actorName ?? "System"}
                   {showClient && e.clientSlug && (

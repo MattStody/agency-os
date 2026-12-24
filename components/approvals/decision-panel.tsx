@@ -87,7 +87,7 @@ export function SendForm({ action, disabledReason }: { action: FormAction; disab
       <Field label="Message to the client (optional)" htmlFor="message">
         <Textarea id="message" name="message" rows={2} placeholder="Anything they should know before reviewing…" />
       </Field>
-      {disabledReason && <p className="text-xs text-amber-800">{disabledReason}</p>}
+      {disabledReason && <p className="text-xs text-warn-ink">{disabledReason}</p>}
       <SubmitButton className="w-full gap-1.5" disabled={!!disabledReason} pendingLabel="Sending…">
         <Send className="h-4 w-4" /> Send for approval
       </SubmitButton>

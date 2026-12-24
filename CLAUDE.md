@@ -16,10 +16,12 @@ Internal OS for Boldly Media. Read README.md and docs/MODULES.md first.
 - New tools are modules: `npm run new:module -- <id> --name "…" [--scope client]`.
 
 ## UI
-Minimal and flat, Meta-style. Inter only (bold, compact headings; no uppercase labels), light-gray
-`#F0F2F5` page, white sidebar and cards, Boldly teal (`primary`) as the single accent; use theme tokens
-(`primary`, `secondary`, `muted`, `accent`) rather than raw `brand.*` colours. Reuse components in components/ui,
-components/shell (PageHeader, SectionTitle, EmptyState) and components/forms.
+Visual system: docs/DESIGN.md. Instrument Sans only (no serif, no monospace; IDs use `tabular-nums`).
+Colours only via the tokens in app/globals.css / tailwind.config.ts (`ink`, `ink-2`, `muted-foreground`,
+`surface`, `border`, `divider`, `control`, `brand`, `brand-tint`, `warn`, `danger`, `violet`…), never raw hex.
+Cards/tables/panels `rounded-xl` with a 1px border and no shadow; buttons, inputs, nav `rounded-lg`; pills
+`rounded-full`. One primary button per page at most. Reuse components in components/ui, components/shell
+(PageHeader, SectionTitle, EmptyState) and components/forms.
 
 ## Verify
 `npm run check` (typecheck, lint, Vitest incl. RLS tests on PGlite). Local DB: `npm run db:reset`.

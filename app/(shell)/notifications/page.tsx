@@ -33,7 +33,7 @@ export default async function NotificationsPage() {
             <Link
               key={n.id}
               href={`/notifications/${n.id}`}
-              className={cn("flex gap-3 px-5 py-4 transition hover:bg-muted/60", !n.readAt && "bg-primary/[0.06]")}
+              className={cn("flex gap-3 px-5 py-4 transition hover:bg-hover", !n.readAt && "bg-primary/[0.06]")}
             >
               <span className={cn("mt-1.5 h-2 w-2 shrink-0 rounded-full", n.readAt ? "bg-transparent" : "bg-primary")} />
               <span className="min-w-0 flex-1">

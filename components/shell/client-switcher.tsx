@@ -44,15 +44,15 @@ export function ClientSwitcher({
   return (
     <DropdownMenu onOpenChange={(open) => !open && setQuery("")}>
       <DropdownMenuTrigger
-        className="group flex w-full items-center gap-3 rounded-lg bg-secondary/70 px-3 py-2 text-left outline-none transition hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring"
+        className="group flex w-full items-center gap-3 rounded-lg border bg-surface px-3 py-2 text-left outline-none transition hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring"
         aria-label="Switch client"
       >
-        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-primary text-[12px] font-semibold text-white">
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand text-[12px] font-semibold text-white">
           {current ? initials(current.name) : "—"}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[12px] text-muted-foreground">Client</span>
-          <span className="block truncate text-sm font-semibold text-foreground">
+          <span className="block text-xs text-muted-foreground">Client</span>
+          <span className="block truncate text-[15px] font-semibold leading-5 text-ink">
             {current?.name ?? "Select a client"}
           </span>
         </span>
@@ -77,7 +77,7 @@ export function ClientSwitcher({
         </DropdownMenuLabel>
         {filtered.map((c) => (
           <DropdownMenuItem key={c.slug} onSelect={() => go(c.slug)} className="gap-2.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded bg-accent text-[11px] font-semibold text-primary">
+            <span className="flex h-6 w-6 items-center justify-center rounded-md bg-brand-tint text-[11px] font-semibold text-brand">
               {initials(c.name)}
             </span>
             <span className="flex-1 truncate">{c.name}</span>

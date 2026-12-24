@@ -2,29 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Boldly OS theme: minimal, flat, sans-serif. Neutral grays with Boldly teal as the single accent. */
+/*
+ * Boldly OS design tokens. Values are RGB channels so Tailwind opacity modifiers work
+ * (e.g. bg-brand/10). Use these through the Tailwind theme (tailwind.config.ts); never hard-code colours.
+ */
 @layer base {
   :root {
-    --background: 216 20% 95%;         /* #F0F2F5 page */
-    --foreground: 216 8% 12%;          /* #1C1E21 text */
-    --card: 0 0% 100%;
-    --card-foreground: 216 8% 12%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 216 8% 12%;
-    --primary: 189 70% 19%;            /* #0F4A54 Boldly teal */
-    --primary-foreground: 0 0% 100%;
-    --secondary: 223 15% 91%;          /* #E4E6EB gray button */
-    --secondary-foreground: 216 8% 12%;
-    --muted: 216 20% 95%;
-    --muted-foreground: 220 3% 41%;    /* #65676B */
-    --accent: 170 32% 93%;             /* light teal tint */
-    --accent-foreground: 189 70% 19%;
-    --destructive: 0 72% 45%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 220 9% 89%;              /* #DADDE1-ish */
-    --input: 220 7% 82%;               /* #CED0D4 */
-    --ring: 177 41% 28%;               /* sea */
-    --radius: 0.5rem;
+    --ink: 29 33 37;              /* #1d2125 · primary text */
+    --ink-2: 59 66 71;            /* #3b4247 · secondary text, outlined tags */
+    --muted: 95 103 109;          /* #5f676d · labels, meta, timestamps (4.5:1+ on white) */
+    --bg: 245 246 247;            /* #f5f6f7 · app background */
+    --surface: 255 255 255;       /* #ffffff · cards, sidebar, tables */
+    --surface-2: 250 251 251;     /* #fafbfb · table header row */
+    --neutral-chip: 238 240 241;  /* #eef0f1 · "Soon" chips, avatar fill */
+    --hover: 242 244 243;         /* #f2f4f3 · nav hover */
+    --tile: 240 242 243;          /* #f0f2f3 · icon tiles, media placeholders */
+    --border: 227 230 232;        /* #e3e6e8 · card and table outlines */
+    --divider: 236 238 239;       /* #eceeef · rows inside cards and tables */
+    --control-border: 223 227 229;/* #dfe3e5 · secondary buttons, outlined tags, inputs */
+    --brand: 20 82 74;            /* #14524a */
+    --brand-hover: 12 58 52;      /* #0c3a34 */
+    --brand-tint: 228 241 236;    /* #e4f1ec · status pills */
+    --brand-tint-nav: 232 242 239;/* #e8f2ef · active nav item */
+    --banner: 233 242 239;        /* #e9f2ef · summary banners */
+    --success: 31 138 91;         /* #1f8a5b */
+    --warn-ink: 138 74 18;        /* #8a4a12 */
+    --warn-bg: 251 238 226;       /* #fbeee2 */
+    --danger-ink: 163 58 28;      /* #a33a1c */
+    --danger-dot: 217 98 43;      /* #d9622b */
+    --violet-ink: 91 63 176;      /* #5b3fb0 */
+    --violet-bg: 239 235 250;     /* #efebfa · "Approver" pill */
+
+    /* shadcn-style aliases used by components/ui */
+    --background: var(--bg);
+    --foreground: var(--ink);
+    --card: var(--surface);
+    --card-foreground: var(--ink);
+    --popover: var(--surface);
+    --popover-foreground: var(--ink);
+    --primary: var(--brand);
+    --primary-foreground: var(--surface);
+    --secondary: var(--neutral-chip);
+    --secondary-foreground: var(--ink);
+    --muted-bg: var(--tile);
+    --muted-foreground: var(--muted);
+    --accent: var(--brand-tint-nav);
+    --accent-foreground: var(--brand);
+    --destructive: var(--danger-ink);
+    --destructive-foreground: var(--surface);
+    --input: var(--control-border);
+    --ring: var(--brand);
+    --radius: 8px;
   }
 }
 
@@ -33,9 +61,20 @@
     @apply border-border;
   }
   body {
-    @apply bg-background font-sans text-foreground antialiased;
+    @apply bg-background font-sans text-[15px] leading-[1.5] text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
-  h1, h2, h3 {
-    @apply tracking-tight;
+  /* One UI font everywhere: no system monospace for code-ish bits. */
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Icons: 1.8px stroke (lucide sets 2 as an attribute; CSS wins). */
+  svg.lucide {
+    stroke-width: 1.8;
   }
 }

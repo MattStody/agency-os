@@ -98,11 +98,11 @@ export function ExportDialog(p: ExportDialogProps) {
   }
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/40 p-4" onClick={(e) => e.target === e.currentTarget && p.onClose()}>
-      <div role="dialog" aria-modal aria-labelledby="export-title" className="max-h-[90vh] w-full max-w-[600px] overflow-auto rounded-2xl bg-white p-6 shadow-xl">
+    <div className="fixed inset-0 z-50 grid place-items-center bg-ink/40 p-4" onClick={(e) => e.target === e.currentTarget && p.onClose()}>
+      <div role="dialog" aria-modal aria-labelledby="export-title" className="max-h-[90vh] w-full max-w-[600px] overflow-auto rounded-2xl bg-surface p-6 shadow-xl">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h3 id="export-title" className="text-lg font-semibold text-foreground">Export to Meta</h3>
+            <h3 id="export-title" className="text-[18px] font-semibold text-ink">Export to Meta</h3>
             <p className="mt-1 text-sm text-muted-foreground">A .zip with every creative plus a bulk-import CSV. One ad per variant, named after the variant.</p>
           </div>
           <button onClick={p.onClose} aria-label="Close" className="rounded p-1 text-muted-foreground hover:text-foreground">

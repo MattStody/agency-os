@@ -34,7 +34,7 @@ export function Sidebar(props: SidebarProps) {
   return (
     <>
       {/* Mobile top bar */}
-      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-white px-4 md:hidden">
+      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b bg-surface px-4 md:hidden">
         <Link href="/" aria-label="Boldly OS home">
           <Logo />
         </Link>
@@ -42,7 +42,7 @@ export function Sidebar(props: SidebarProps) {
         <NotificationBell unread={props.unread} />
         <button
           onClick={() => setOpen((o) => !o)}
-          className="rounded-full p-2 text-foreground hover:bg-secondary"
+          className="rounded-lg p-2 text-ink hover:bg-hover"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
@@ -52,14 +52,14 @@ export function Sidebar(props: SidebarProps) {
       </div>
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-[264px] flex-col border-r bg-white text-foreground transition-transform md:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-[264px] flex-col border-r bg-surface text-ink transition-transform md:translate-x-0",
           open ? "translate-x-0" : "-translate-x-full"
         )}
       >
         <SidebarBody {...props} pathname={pathname} />
       </aside>
       {open && (
-        <div className="fixed inset-0 z-30 bg-black/30 md:hidden" onClick={() => setOpen(false)} aria-hidden />
+        <div className="fixed inset-0 z-30 bg-ink/30 md:hidden" onClick={() => setOpen(false)} aria-hidden />
       )}
     </>
   );
@@ -70,11 +70,11 @@ function NotificationBell({ unread }: { unread: number }) {
     <Link
       href="/notifications"
       aria-label={unread ? `Notifications, ${unread} unread` : "Notifications"}
-      className="relative flex h-9 w-9 items-center justify-center rounded-full bg-secondary text-foreground outline-none transition hover:bg-[#D8DADF] focus-visible:ring-2 focus-visible:ring-ring"
+      className="relative flex h-9 w-9 items-center justify-center rounded-full bg-chip text-ink outline-none transition hover:bg-hover focus-visible:ring-2 focus-visible:ring-ring"
     >
       <Bell className="h-[18px] w-[18px]" />
       {unread > 0 && (
-        <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-semibold text-white">
+        <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-danger-dot px-1 text-[11px] font-semibold text-white ring-2 ring-chip">
           {unread > 9 ? "9+" : unread}
         </span>
       )}
@@ -112,7 +112,7 @@ function SidebarBody({ clients, fallbackSlug, sections, user, pathname, unread }
           .filter((s) => s.items.length > 0)
           .map((section) => (
             <div key={section.label}>
-              <p className="mb-1 px-3 text-[13px] font-semibold text-muted-foreground">
+              <p className="mb-1.5 px-3 text-[12px] font-semibold uppercase tracking-[0.04em] text-muted-foreground">
                 {section.label}
               </p>
               <ul className="space-y-0.5">
@@ -121,25 +121,25 @@ function SidebarBody({ clients, fallbackSlug, sections, user, pathname, unread }
                   const active = isActive(href, item);
                   const inner = (
                     <>
-                      <span className={cn("shrink-0 [&>svg]:h-[17px] [&>svg]:w-[17px]", active ? "text-primary" : "text-muted-foreground")}>
+                      <span className={cn("shrink-0 [&>svg]:h-[17px] [&>svg]:w-[17px]", active ? "text-brand" : "text-muted-foreground")}>
                         {item.icon}
                       </span>
                       <span className="flex-1 truncate">{item.name}</span>
                       {item.status === "planned" && (
-                        <span className="rounded-full bg-secondary px-1.5 py-px text-[10px] font-medium text-muted-foreground">
+                        <span className="rounded-full bg-chip px-2 py-px text-[12px] font-medium text-muted-foreground">
                           Soon
                         </span>
                       )}
                       {item.status === "beta" && (
-                        <span className="rounded-full bg-accent px-1.5 py-px text-[10px] font-medium text-primary">
+                        <span className="rounded-full bg-brand-tint px-2 py-px text-[12px] font-semibold text-brand">
                           Beta
                         </span>
                       )}
                     </>
                   );
                   const cls = cn(
-                    "flex items-center gap-3 rounded-lg px-3 py-2 text-[14px] font-medium outline-none transition focus-visible:ring-2 focus-visible:ring-ring",
-                    active ? "bg-accent text-primary" : "text-foreground hover:bg-secondary/70",
+                    "flex items-center gap-3 rounded-lg px-3 py-2.5 text-[15px] leading-5 outline-none transition focus-visible:ring-2 focus-visible:ring-ring",
+                    active ? "bg-brand-nav font-semibold text-brand" : "text-ink hover:bg-hover",
                     item.status === "planned" && !active && "text-muted-foreground"
                   );
                   return (

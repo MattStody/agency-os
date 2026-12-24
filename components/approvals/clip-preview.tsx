@@ -5,7 +5,7 @@ import { VideoPlayer } from "./player";
 export function ClipPreview({ assets }: { assets: AssetView[] }) {
   if (assets.length === 0) {
     return (
-      <div className="mx-auto flex aspect-[9/16] max-h-[640px] w-full max-w-[360px] items-center justify-center rounded-2xl bg-[#1C1E21] text-sm text-white/70">
+      <div className="mx-auto flex aspect-[9/16] max-h-[640px] w-full max-w-[360px] items-center justify-center rounded-2xl bg-ink text-sm text-white/70">
         No video yet
       </div>
     );
@@ -17,7 +17,7 @@ export function ClipPreview({ assets }: { assets: AssetView[] }) {
           <VideoPlayer
             key={a.id}
             src={a.url}
-            className="mx-auto block aspect-[9/16] max-h-[640px] w-auto max-w-full rounded-2xl bg-black object-contain shadow-lg"
+            className="mx-auto block aspect-[9/16] max-h-[640px] w-auto max-w-full rounded-2xl bg-ink object-contain"
           />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element

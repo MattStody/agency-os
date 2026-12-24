@@ -41,7 +41,7 @@ export function ChannelsEditor({
               <p className="text-sm font-medium text-foreground">
                 {CHANNEL_LABELS[ch.channel]} {ch.label && <span className="font-normal text-muted-foreground">· {ch.label}</span>}
               </p>
-              <p className="font-mono text-xs text-primary">{ch.externalAccountId}</p>
+              <p className="text-xs tabular-nums text-ink-2">{ch.externalAccountId}</p>
             </div>
             <ActionButton
               variant="ghost"

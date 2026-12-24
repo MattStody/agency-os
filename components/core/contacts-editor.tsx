@@ -62,9 +62,9 @@ function EditContact({
         <span className="min-w-0">
           <span className="flex items-center gap-2 text-sm font-medium text-foreground">
             {contact.name}
-            {contact.isPrimary && <Badge variant="mint">Primary</Badge>}
-            {contact.isApprover && <Badge variant="lavender">Approver</Badge>}
-            {hasPortal && <Badge variant="periwinkle">Portal access</Badge>}
+            {contact.isPrimary && <Badge variant="status">Primary</Badge>}
+            {contact.isApprover && <Badge variant="violet">Approver</Badge>}
+            {hasPortal && <Badge variant="pending">Portal access</Badge>}
           </span>
           <span className="block truncate text-xs text-muted-foreground">
             {[contact.title, contact.email].filter(Boolean).join(" · ")}
@@ -77,7 +77,7 @@ function EditContact({
         <ContactFields contact={contact} idPrefix={contact.id} />
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <SubmitButton size="sm">Save contact</SubmitButton>
+            <SubmitButton size="sm" variant="outline">Save contact</SubmitButton>
             <FormMessage state={state} />
           </div>
           <div className="flex items-center gap-1">

@@ -36,7 +36,7 @@ function Avatar({ pageName, logoUrl, className }: { pageName: string; logoUrl: s
       .join("")
       .toUpperCase() || "?";
   return (
-    <span className={cn("grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-brand-teal text-[13px] font-bold text-white", className)}>
+    <span className={cn("grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-brand text-[13px] font-bold text-white", className)}>
       {logoUrl ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={logoUrl} alt="" className="h-full w-full object-cover" />

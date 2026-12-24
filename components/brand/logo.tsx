@@ -8,7 +8,7 @@ export function Logo({ className, tone = "dark" }: { className?: string; tone?: 
       <span
         className={cn(
           "text-[20px] font-bold leading-none tracking-tight",
-          tone === "light" ? "text-white" : "text-brand-teal"
+          tone === "light" ? "text-white" : "text-brand"
         )}
       >
         Boldly
@@ -16,7 +16,7 @@ export function Logo({ className, tone = "dark" }: { className?: string; tone?: 
       <span
         className={cn(
           "rounded px-1 py-0.5 text-[10px] font-semibold leading-none",
-          tone === "light" ? "bg-white/15 text-white" : "bg-brand-teal text-white"
+          tone === "light" ? "bg-white/15 text-white" : "bg-brand text-white"
         )}
       >
         OS

@@ -73,10 +73,10 @@ export default async function MetaReviewPage({ params, searchParams }: { params:
       <div className="mb-2 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="mb-2 text-[13px] font-semibold text-primary">{client.name} · Meta ad approvals</p>
-          <h1 className="text-2xl font-bold leading-tight text-foreground">{r.title}</h1>
+          <h1 className="text-[34px] font-bold leading-[1.15] tracking-[-0.02em] text-ink">{r.title}</h1>
         </div>
         <div className="flex items-center gap-2">
-          <Badge variant={r.status === "published" ? "periwinkle" : "muted"}>
+          <Badge variant={r.status === "published" ? "pending" : "muted"}>
             {r.status === "published" ? "Published" : r.status === "archived" ? "Archived" : "Draft"}
           </Badge>
           <ActionButton
