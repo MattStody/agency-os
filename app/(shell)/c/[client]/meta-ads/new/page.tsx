@@ -15,7 +15,7 @@ export default async function NewMetaReviewPage({ params }: { params: { client: 
     <>
       <PageHeader eyebrow={`${client.name} · Meta ad approvals`} title="New review" description="You'll add the variants and creatives next." />
       <Card className="max-w-xl">
-        <CardContent className="pt-6">
+        <CardContent className="pt-5">
           <NewReviewForm action={createReviewAction.bind(null, client.id, client.slug)} pageName={client.name} />
         </CardContent>
       </Card>

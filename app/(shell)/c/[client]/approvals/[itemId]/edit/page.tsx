@@ -19,7 +19,7 @@ export default async function EditApprovalPage({ params }: { params: { client: s
     <>
       <PageHeader eyebrow={`${client.name} · Clip approvals`} title="Edit details" />
       <Card>
-        <CardContent className="pt-6">
+        <CardContent className="pt-5">
           <ItemForm
             action={updateItemAction.bind(null, client.id, client.slug, item.id)}
             initial={{ type: item.type, title: item.title, description: item.description, dueAt: item.dueAt, sourceRef: item.sourceRef, copy: d.current?.copy ?? {} }}

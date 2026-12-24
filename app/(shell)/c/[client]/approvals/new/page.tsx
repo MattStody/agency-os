@@ -19,7 +19,7 @@ export default async function NewApprovalPage({ params }: { params: { client: st
         description="Save it as a draft, upload the video, then send it to the client. For Meta ads, use Meta ad approvals."
       />
       <Card>
-        <CardContent className="pt-6">
+        <CardContent className="pt-5">
           <ItemForm action={createItemAction.bind(null, client.id, client.slug)} submitLabel="Create draft" />
         </CardContent>
       </Card>

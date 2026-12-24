@@ -237,7 +237,7 @@ export default async function ApprovalItemPage({
 function StatusCard({ children }: { children: React.ReactNode }) {
   return (
     <Card className="border-primary/15">
-      <CardContent className="space-y-4 pt-6">{children}</CardContent>
+      <CardContent className="space-y-4 pt-5">{children}</CardContent>
     </Card>
   );
 }

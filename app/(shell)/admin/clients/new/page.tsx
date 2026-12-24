@@ -12,7 +12,7 @@ export default async function NewClientPage() {
     <>
       <PageHeader eyebrow="Clients" title="New client" description="You can add ad accounts and contacts on the next screen." />
       <Card>
-        <CardContent className="pt-6">
+        <CardContent className="pt-5">
           <ClientForm action={createClientAction} />
         </CardContent>
       </Card>
