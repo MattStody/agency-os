@@ -2,50 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Boldly OS design tokens. Values are RGB channels so Tailwind opacity modifiers work
+ * (e.g. bg-brand/10). Use these through the Tailwind theme (tailwind.config.ts); never hard-code colours.
+ */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 5.9% 10%;
-    --radius: 0.5rem;
-  }
+    --ink: 29 33 37;              /* #1d2125 · primary text */
+    --ink-2: 59 66 71;            /* #3b4247 · secondary text, outlined tags */
+    --muted: 95 103 109;          /* #5f676d · labels, meta, timestamps (4.5:1+ on white) */
+    --bg: 245 246 247;            /* #f5f6f7 · app background */
+    --surface: 255 255 255;       /* #ffffff · cards, sidebar, tables */
+    --surface-2: 250 251 251;     /* #fafbfb · table header row */
+    --neutral-chip: 238 240 241;  /* #eef0f1 · "Soon" chips, avatar fill */
+    --hover: 242 244 243;         /* #f2f4f3 · nav hover */
+    --tile: 240 242 243;          /* #f0f2f3 · icon tiles, media placeholders */
+    --border: 227 230 232;        /* #e3e6e8 · card and table outlines */
+    --divider: 236 238 239;       /* #eceeef · rows inside cards and tables */
+    --control-border: 223 227 229;/* #dfe3e5 · secondary buttons, outlined tags, inputs */
+    --brand: 20 82 74;            /* #14524a */
+    --brand-hover: 12 58 52;      /* #0c3a34 */
+    --brand-tint: 228 241 236;    /* #e4f1ec · status pills */
+    --brand-tint-nav: 232 242 239;/* #e8f2ef · active nav item */
+    --banner: 233 242 239;        /* #e9f2ef · summary banners */
+    --success: 31 138 91;         /* #1f8a5b */
+    --warn-ink: 138 74 18;        /* #8a4a12 */
+    --warn-bg: 251 238 226;       /* #fbeee2 */
+    --danger-ink: 163 58 28;      /* #a33a1c */
+    --danger-dot: 217 98 43;      /* #d9622b */
+    --violet-ink: 91 63 176;      /* #5b3fb0 */
+    --violet-bg: 239 235 250;     /* #efebfa · "Approver" pill */
 
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+    /* shadcn-style aliases used by components/ui */
+    --background: var(--bg);
+    --foreground: var(--ink);
+    --card: var(--surface);
+    --card-foreground: var(--ink);
+    --popover: var(--surface);
+    --popover-foreground: var(--ink);
+    --primary: var(--brand);
+    --primary-foreground: var(--surface);
+    --secondary: var(--neutral-chip);
+    --secondary-foreground: var(--ink);
+    --muted-bg: var(--tile);
+    --muted-foreground: var(--muted);
+    --accent: var(--brand-tint-nav);
+    --accent-foreground: var(--brand);
+    --destructive: var(--danger-ink);
+    --destructive-foreground: var(--surface);
+    --input: var(--control-border);
+    --ring: var(--brand);
+    --radius: 8px;
   }
 }
 
@@ -54,6 +61,20 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-[15px] leading-[1.5] text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  /* One UI font everywhere: no system monospace for code-ish bits. */
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  /* Icons: 1.8px stroke (lucide sets 2 as an attribute; CSS wins). */
+  svg.lucide {
+    stroke-width: 1.8;
   }
 }
