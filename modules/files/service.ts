@@ -151,6 +151,26 @@ export async function getFilesPage(
   };
 }
 
+/** For client settings: connection state and the linked folder. */
+export async function getDriveSettings(db: Db, access: Access, clientId: string) {
+  assertCan(access, "files.manage");
+  assertClientAccess(access, clientId);
+  const drive = getDrive();
+  const link = await loadLink(db, access, clientId);
+  const rootUrl = drive && link ? ((await drive.getItem(link.rootFolderId).catch(() => null))?.webViewLink ?? null) : null;
+  return {
+    connected: !!drive,
+    accountEmail: drive?.accountEmail ?? null,
+    link: link ? { rootName: link.rootName, rootUrl, linkedAt: link.linkedAt, missing: !!drive && !rootUrl } : null,
+  };
+}
+
+/** Whether "Add from Drive" can be offered for this client (staff with a linked folder). */
+export async function canImportFromDrive(db: Db, access: Access, clientId: string): Promise<boolean> {
+  if (!can(access, "files.manage") || !can(access, "approvals.manage") || !getDrive()) return false;
+  return !!(await loadLink(db, access, clientId));
+}
+
 /** Folder browser for "Add from Drive" in approvals (staff only; whole client folder). */
 export async function browseForImport(db: Db, access: Access, clientId: string, folderId?: string) {
   assertCan(access, "files.manage");
@@ -381,24 +401,44 @@ async function pullFromDrive(db: Db, access: Access, clientId: string, fileId: s
   return { item, body: file.body, type: item.mimeType };
 }
 
-/** "Add from Drive" for Clip approvals: copies a Drive file onto the item's draft version. */
-export async function importToApproval(db: Db, access: Access, clientId: string, itemId: string, fileId: string) {
+export interface StagedFile {
+  key: string;
+  name: string;
+  type: string;
+  size: number;
+  /** Short-lived URL so the browser can read dimensions/duration before registering. */
+  url: string;
+}
+
+/**
+ * "Add from Drive" for Clip approvals: copies a Drive file into the item's draft-version
+ * storage slot. The browser then registers it with the normal registerAsset action
+ * (after reading its dimensions), exactly as if it had been uploaded.
+ */
+export async function stageForApproval(db: Db, access: Access, clientId: string, itemId: string, fileId: string): Promise<StagedFile> {
   assertCan(access, "approvals.manage");
   assertCan(access, "files.manage");
   assertClientAccess(access, clientId);
   const { item, body, type } = await pullFromDrive(db, access, clientId, fileId, (m) => !!(IMAGE_TYPES[m] ?? VIDEO_TYPES[m]));
   const { key } = await approvals.createAssetUpload(db, access, clientId, itemId, { name: item.name, type, size: body.byteLength });
   await getStorage().put(key, body, type);
-  return approvals.registerAsset(db, access, clientId, itemId, { key, type, size: body.byteLength, name: item.name });
+  return { key, name: item.name, type, size: body.byteLength, url: await getStorage().signedUrl(key, 600) };
 }
 
-/** "Add from Drive" for a Meta ad variant's creative. */
-export async function importToAdVariant(db: Db, access: Access, clientId: string, reviewId: string, variantId: string, fileId: string) {
+/** "Add from Drive" for a Meta ad variant's creative; the editor then calls setVariantMedia. */
+export async function stageForAdVariant(
+  db: Db,
+  access: Access,
+  clientId: string,
+  reviewId: string,
+  variantId: string,
+  fileId: string
+): Promise<StagedFile> {
   assertCan(access, "approvals.manage");
   assertCan(access, "files.manage");
   assertClientAccess(access, clientId);
   const { item, body, type } = await pullFromDrive(db, access, clientId, fileId, (m) => !!MEDIA_TYPES[m]);
   const { key } = await metaAds.createMediaUpload(db, access, clientId, reviewId, variantId, { name: item.name, type, size: body.byteLength });
   await getStorage().put(key, body, type);
-  return metaAds.setVariantMedia(db, access, clientId, reviewId, variantId, { key, type, name: item.name });
+  return { key, name: item.name, type, size: body.byteLength, url: await getStorage().signedUrl(key, 600) };
 }

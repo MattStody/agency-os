@@ -1,3 +1,5 @@
+import * as files from "@/modules/files/actions";
+import { canImportFromDrive } from "@/modules/files/service";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -93,6 +95,11 @@ export default async function MetaReviewPage({ params, searchParams }: { params:
       <MetaAdEditor
         clientName={client.name}
         reviewId={r.id}
+        drive={
+          (await canImportFromDrive(db, access, client.id))
+            ? { browse: files.browseForImportAction.bind(null, client.id), stage: files.stageForAdVariantAction.bind(null, client.id, r.id) }
+            : null
+        }
         publishedHref={r.status === "published" ? `/c/${client.slug}/meta-ads/${r.id}?view=published` : null}
         initial={{
           title: r.title,

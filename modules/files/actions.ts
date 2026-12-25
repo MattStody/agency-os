@@ -28,10 +28,14 @@ export async function linkFolderAction(clientId: string, _: ActionState, fd: For
   }
 }
 
-export async function unlinkFolderAction(clientId: string) {
-  const res = await run(async () => svc.unlinkFolder(getDb(), await requireAccess(), clientId));
+export async function unlinkFolderAction(clientId: string): Promise<ActionState> {
+  try {
+    await svc.unlinkFolder(getDb(), await requireAccess(), clientId);
+  } catch (e) {
+    return toActionError(e);
+  }
   revalidatePath("/c/[client]", "layout");
-  return res;
+  return { success: "Unlinked." };
 }
 
 export async function downloadUrlAction(clientId: string, fileId: string) {
@@ -53,14 +57,10 @@ export async function browseForImportAction(clientId: string, folderId?: string)
   return run(async () => svc.browseForImport(getDb(), await requireAccess(), clientId, folderId));
 }
 
-export async function importToApprovalAction(clientId: string, itemId: string, fileId: string) {
-  const res = await run(async () => {
-    await svc.importToApproval(getDb(), await requireAccess(), clientId, itemId, fileId);
-  });
-  revalidatePath("/c/[client]/approvals/[itemId]", "page");
-  return res;
+export async function stageForApprovalAction(clientId: string, itemId: string, fileId: string) {
+  return run(async () => svc.stageForApproval(getDb(), await requireAccess(), clientId, itemId, fileId));
 }
 
-export async function importToAdVariantAction(clientId: string, reviewId: string, variantId: string, fileId: string) {
-  return run(async () => svc.importToAdVariant(getDb(), await requireAccess(), clientId, reviewId, variantId, fileId));
+export async function stageForAdVariantAction(clientId: string, reviewId: string, variantId: string, fileId: string) {
+  return run(async () => svc.stageForAdVariant(getDb(), await requireAccess(), clientId, reviewId, variantId, fileId));
 }
