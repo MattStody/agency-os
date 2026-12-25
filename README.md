@@ -63,7 +63,9 @@ The Supabase project `agency-os` is already migrated and seeded with the demo da
    `EMAIL_FROM` and `APP_URL`. Set `CRON_SECRET` so the daily retry job (`vercel.json`) can run.
 5. **Access.** `ALLOWED_EMAIL_DOMAINS=boldlymedia.com` (anyone on it becomes a team member on first
    sign-in) and `BOOTSTRAP_ADMIN_EMAILS=<your email>` (becomes admin on first sign-in).
-6. **Vercel.** Add the same env vars. Leave `DEMO_LOGIN` unset in production.
+6. **Google Drive (Client files).** Create a service account, add it to the Boldly Shared Drive and
+   set `GOOGLE_SERVICE_ACCOUNT_KEY`. Step by step: `docs/GOOGLE_DRIVE.md`.
+7. **Vercel.** Add the same env vars. Leave `DEMO_LOGIN` unset in production.
 
 All secrets live in env vars; nothing is committed. `.env*.local` is git-ignored.
 
@@ -92,6 +94,7 @@ lib/
   activity/                 logActivity / listActivity
   notifications/            notify() + email delivery job
   storage/                  private file storage (Supabase / local / memory) + signed URLs
+  drive/                    Google Drive as a service account (+ in-memory demo Drive)
   email/                    Resend transport + branded template
 db/migrations/              SQL source of truth (tables, RLS policies, grants)
 db/seed/                    demo data
@@ -173,6 +176,31 @@ Meta ad approvals; any older Meta-ad items in Clip approvals stay viewable.
 - **What clients see:** a home screen of what's waiting for their review, plus Meta ad approvals and
   Clip approvals for their own company only. No internal notes, drafts, settings or admin.
 
+### Client files (Google Drive)
+
+Each client links one folder in the **Boldly Shared Drive**. The app reads and writes it as a
+service account, so clients never need a Google account and never get Drive links. Who sees what is
+decided by the app's permissions and RLS, not by Drive sharing.
+
+| Subfolder | Staff | Client |
+|---|---|---|
+| Shared with client | read, upload in Drive | sees and downloads ("Shared with you") |
+| From client | read | uploads here from the portal ("Your uploads") |
+| Approved | read | sees and downloads; finals are copied in on approval |
+| everything else in the client folder | read (and "Add from Drive") | never shown |
+
+- **Linking:** client settings → Google Drive → paste the folder link. Missing subfolders are created.
+- **Downloads** are copied once into private storage and served by short-lived signed URL. Every
+  file ID from the browser is checked to sit inside a folder the user may see.
+- **Client uploads** go browser → private storage → Drive "From client", and notify whoever linked the folder.
+- **Add from Drive** in Clip approvals and the Meta ad editor copies a file into the approval, so
+  nobody downloads and re-uploads.
+- **Approved finals** are queued in the approval's transaction (`drive_deliveries`) and copied to
+  "Approved" right after, by a system job; the daily cron retries failures.
+- Locally, `DRIVE_DRIVER=memory` gives a demo Drive tree (Harbourline and Escarpment linked, Northvale not).
+
+Setup: `docs/GOOGLE_DRIVE.md`.
+
 ### Roles
 
 | Permission | Admin | Team | Client user |
@@ -185,6 +213,8 @@ Meta ad approvals; any older Meta-ad items in Clip approvals stay viewable.
 | Internal tools | ✓ | ✓ | |
 | Approvals: view, comment, approve | ✓ (on behalf of a contact) | ✓ (on behalf of a contact) | ✓ own client |
 | Approvals: create, upload, send, archive | ✓ | ✓ | |
+| Files: see shared + approved, upload to From client | ✓ | ✓ | ✓ own client |
+| Files: link folders, whole client folder, Add from Drive | ✓ | ✓ | |
 
 Defined in `lib/permissions/index.ts`.
 
@@ -194,6 +224,7 @@ Defined in `lib/permissions/index.ts`.
 - **Phase 2 — Approvals:** done.
 - **Meta ad approvals** (ported from the standalone Ad Review tool): done.
 - **Phase 3 — Client portal:** done (email sign-in links, client invitations, client home).
+- **Client files (Google Drive):** done.
 - Reporting, Tasks, Invoicing: nav stubs only.
 
 The visual system (Instrument Sans, colour tokens, type scale, shapes) is in `docs/DESIGN.md`. The wordmark in

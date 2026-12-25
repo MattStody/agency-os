@@ -1,4 +1,3 @@
-import "server-only";
 // Picks the Drive connection from env:
 //   GOOGLE_SERVICE_ACCOUNT_KEY  → the real Boldly Shared Drive (service account)
 //   DRIVE_DRIVER=memory          → in-memory demo Drive (local/preview only)

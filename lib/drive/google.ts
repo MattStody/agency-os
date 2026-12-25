@@ -1,4 +1,3 @@
-import "server-only";
 // Google Drive REST v3 as a service account (no SDK: two signed requests and fetch).
 // Works with Shared Drives: every call sets supportsAllDrives.
 import { createSign } from "node:crypto";

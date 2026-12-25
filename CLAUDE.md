@@ -12,6 +12,8 @@ Internal OS for Boldly Media. Read README.md and docs/MODULES.md first.
   Pages and server actions stay thin.
 - Secrets only via env vars. No real client data or personal emails in seeds/tests.
 - Files: `getStorage()` (lib/storage) — private bucket, signed URLs only, keys under `clients/<clientId>/…`.
+- Google Drive: `getDrive()` (lib/drive), service account only. Never trust a Drive file ID from the
+  browser: check it with `isWithin(drive, id, allowedFolderIds)` against the client's linked folders.
 - Notify users with `notify(tx, access, …)` inside the transaction; actions then call `flushEmailsSoon()`.
 - New tools are modules: `npm run new:module -- <id> --name "…" [--scope client]`.
 
