@@ -7,6 +7,7 @@ import { toActionError, type ActionState } from "@/lib/actions";
 import { requireAccess } from "@/lib/auth/session";
 import { getDb } from "@/lib/db/client";
 import { flushEmailsSoon } from "@/lib/notifications/deliver";
+import { flushDeliveriesSoon } from "@/modules/files/delivery";
 import type { UploadTarget } from "@/lib/storage/types";
 import * as svc from "./service";
 import type { ApprovalType } from "./schema";
@@ -161,6 +162,7 @@ export async function decideAction(
     return toActionError(e);
   }
   await flushEmailsSoon(getDb());
+  await flushDeliveriesSoon(getDb());
   revalidateItem(slug, itemId);
   return { success: "Decision recorded." };
 }

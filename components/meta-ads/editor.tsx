@@ -28,6 +28,8 @@ import type { PreviewVariant } from "./ad-previews";
 import { AdPreviews } from "./ad-previews";
 import { ClientReview, STATUS_DOT, type DecisionRow } from "./client-review";
 import { ExportDialog } from "./export-dialog";
+import { DrivePicker } from "@/components/files/drive-picker";
+import type { FileEntry, StagedFile } from "@/modules/files/service";
 
 type R<T = unknown> = { ok: true; data: T } | { ok: false; error: string };
 
@@ -40,6 +42,11 @@ export interface EditorVariant extends PreviewVariant {
 export interface EditorProps {
   clientName: string;
   reviewId: string;
+  /** Set when the client has a linked Drive folder: enables "Add from Drive" for creatives. */
+  drive?: {
+    browse: (folderId?: string) => Promise<R<{ folder: { id: string; name: string; parentId: string | null }; entries: FileEntry[] }>>;
+    stage: (variantId: string, fileId: string) => Promise<R<StagedFile>>;
+  } | null;
   initial: {
     title: string;
     pageName: string;
@@ -113,7 +120,7 @@ function mergeVariants(local: EditorVariant[], server: EditorVariant[], dirtyIds
   });
 }
 
-export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, actions }: EditorProps) {
+export function MetaAdEditor({ clientName, reviewId, drive, initial, publishedHref, actions }: EditorProps) {
   const router = useRouter();
   const [review, setReview] = useState({ title: initial.title, pageName: initial.pageName, intro: initial.intro });
   const [logoUrl, setLogoUrl] = useState(initial.logoUrl);
@@ -215,6 +222,22 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
   const v = variants.find((x) => x.id === activeId) ?? variants[0];
   const flags = useMemo(() => (v ? flagsFor(v) : []), [v]);
 
+  function applyMedia(variantId: string, f: StagedFile, meta: { w?: number; h?: number; dur?: number }) {
+    setVariants((vs) =>
+      vs.map((x) =>
+        x.id === variantId
+          ? {
+              ...x,
+              mediaUrl: f.url,
+              mediaSize: f.size,
+              media: { key: f.key, type: f.type.startsWith("video/") ? "video" : "image", name: f.name, w: meta.w ?? null, h: meta.h ?? null, dur: meta.dur ?? null },
+              name: x.autoName || x.name === "Untitled" ? f.name.replace(/\.[^.]+$/, "").slice(0, 60) || "Untitled" : x.name,
+            }
+          : x
+      )
+    );
+  }
+
   async function handleFile(file: File | undefined, slot: "variant" | "logo") {
     if (!file || !v) return;
     const isVideo = file.type.startsWith("video/");
@@ -239,20 +262,7 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
       if (!reg.ok) throw new Error(reg.error);
       const local = URL.createObjectURL(file);
       if (slot === "logo") setLogoUrl(local);
-      else
-        setVariants((vs) =>
-          vs.map((x) =>
-            x.id === v.id
-              ? {
-                  ...x,
-                  mediaUrl: local,
-                  mediaSize: file.size,
-                  media: { key: up.data.key, type: isVideo ? "video" : "image", name: file.name, w: meta.w ?? null, h: meta.h ?? null, dur: meta.dur ?? null },
-                  name: x.autoName || x.name === "Untitled" ? file.name.replace(/\.[^.]+$/, "").slice(0, 60) || "Untitled" : x.name,
-                }
-              : x
-          )
-        );
+      else applyMedia(v.id, { key: up.data.key, name: file.name, type: file.type, size: file.size, url: local }, meta);
       setUnpublished(true);
       setUpload(null);
     } catch (e) {
@@ -449,6 +459,27 @@ export function MetaAdEditor({ clientName, reviewId, initial, publishedHref, act
                 <input type="file" accept="image/*,video/mp4,video/quicktime,video/webm" hidden onChange={(e) => void handleFile(e.target.files?.[0], "variant")} />
               </label>
               {upload?.error && <p className="mt-1.5 text-xs text-destructive">{upload.error}</p>}
+              {drive && (
+                <DrivePicker
+                  className="mt-2"
+                  browse={drive.browse}
+                  stage={(fileId) => drive.stage(v.id, fileId)}
+                  register={async (f, meta) => {
+                    const reg = await actions.setVariantMedia(v.id, {
+                      key: f.key,
+                      name: f.name,
+                      type: f.type,
+                      w: meta.w ? Math.round(meta.w) : null,
+                      h: meta.h ? Math.round(meta.h) : null,
+                      dur: meta.dur ?? null,
+                    });
+                    if (!reg.ok) return reg.error;
+                    applyMedia(v.id, f, meta);
+                    setUnpublished(true);
+                    return null;
+                  }}
+                />
+              )}
               {aspectOf(v.media) ? (
                 <p className="mt-2.5 rounded-lg bg-accent px-2.5 py-2 text-xs font-semibold text-primary">{specLine(v.media)}</p>
               ) : (
