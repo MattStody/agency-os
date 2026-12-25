@@ -19,6 +19,7 @@ function withDemoMedia(d: StorageDriver): StorageDriver {
     name: d.name,
     createUploadTarget: d.createUploadTarget.bind(d),
     put: d.put.bind(d),
+    get: (k) => (isDemo(k) ? Promise.reject(new Error("Demo media can't be read server-side.")) : d.get(k)),
     signedUrl: (k, e) => (isDemo(k) ? Promise.resolve(`/demo-media/${k.slice(DEMO_PREFIX.length)}`) : d.signedUrl(k, e)),
     stat: (k) => (isDemo(k) ? Promise.resolve(null) : d.stat(k)),
     remove: (keys) => d.remove(keys.filter((k) => !isDemo(k))),

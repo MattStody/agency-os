@@ -15,6 +15,9 @@ export const PERMISSIONS = [
   "approvals.view",
   "approvals.manage", // create / upload / archive items
   "approvals.decide", // approve / request changes
+  "files.view", // see a client's shared Drive files
+  "files.upload", // add files to a client's "From client" folder
+  "files.manage", // link Drive folders, see the whole client folder, pull files into approvals
 ] as const;
 export type Permission = (typeof PERMISSIONS)[number];
 
@@ -30,8 +33,11 @@ const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     "approvals.view",
     "approvals.manage",
     "approvals.decide",
+    "files.view",
+    "files.upload",
+    "files.manage",
   ],
-  client_user: ["clients.view", "approvals.view", "approvals.decide"],
+  client_user: ["clients.view", "approvals.view", "approvals.decide", "files.view", "files.upload"],
 };
 
 // Highest wins when a user holds several memberships.

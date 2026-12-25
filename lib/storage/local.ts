@@ -1,7 +1,7 @@
 // Filesystem storage for local development. Files live in LOCAL_STORAGE_DIR
 // (default ./.storage) and are served by app/api/files/[...key] using HMAC-
 // signed, expiring URLs — the same access model as Supabase signed URLs.
-import { mkdir, rm, stat, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { isSafeKey, signFile } from "./signing";
 import type { StorageDriver } from "./types";
@@ -47,6 +47,9 @@ export function localDriver(): StorageDriver {
       } catch {
         return null;
       }
+    },
+    async get(key) {
+      return new Uint8Array(await readFile(localPath(key)));
     },
     async put(key, body) {
       const p = localPath(key);
