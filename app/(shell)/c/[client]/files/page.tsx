@@ -155,13 +155,13 @@ export default async function ClientFilesPage({
         </EmptyState>
       ) : (
         <div className="overflow-hidden rounded-xl border bg-surface">
-          <table className="w-full text-sm">
+          <table className="w-full table-fixed text-sm">
             <thead>
               <tr className="border-b text-left text-xs text-muted-foreground">
                 <th className="px-4 py-2.5 font-medium">Name</th>
-                <th className="hidden px-4 py-2.5 font-medium sm:table-cell">Modified</th>
-                <th className="hidden px-4 py-2.5 text-right font-medium sm:table-cell">Size</th>
-                <th className="px-4 py-2.5">
+                <th className="hidden w-36 px-4 py-2.5 font-medium sm:table-cell">Modified</th>
+                <th className="hidden w-24 px-4 py-2.5 text-right font-medium sm:table-cell">Size</th>
+                <th className={cn("px-4 py-2.5", staff ? "w-48" : "w-36")}>
                   <span className="sr-only">Actions</span>
                 </th>
               </tr>
@@ -169,9 +169,9 @@ export default async function ClientFilesPage({
             <tbody className="divide-y divide-divider">
               {page.entries.map((e) => (
                 <tr key={e.id} className="hover:bg-hover/50">
-                  <td className="max-w-0 px-4 py-2">
-                    <div className="flex items-center gap-3">
-                      <span className={e.isFolder ? "text-muted-foreground" : "text-brand"}>
+                  <td className="px-4 py-2">
+                    <div className="flex min-w-0 items-center gap-3">
+                      <span className={cn("shrink-0", e.isFolder ? "text-muted-foreground" : "text-brand")}>
                         <FileIcon mimeType={e.mimeType} isFolder={e.isFolder} />
                       </span>
                       {e.isFolder ? (

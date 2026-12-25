@@ -46,7 +46,11 @@ export function tinyPdf(text: string): string {
   return out;
 }
 
-export function seedDemoDrive(d: ReturnType<typeof memoryDrive>) {
+/**
+ * Optional real media for the demo tree, so "Add from Drive" has something to pick.
+ * `read(name)` returns a file from public/demo-media, or null (tests pass nothing).
+ */
+export function seedDemoDrive(d: ReturnType<typeof memoryDrive>, read: (name: string) => Uint8Array | null = () => null) {
   const pdf = "application/pdf";
   const shared = d.addFolder(null, "Boldly clients", "demo-shared-drive-root");
 
@@ -57,6 +61,13 @@ export function seedDemoDrive(d: ReturnType<typeof memoryDrive>) {
   d.addFolder(h.root, SUBFOLDERS.approved, h.approved);
   const hInternal = d.addFolder(h.root, "Internal working files");
   d.addFile(hInternal.id, "Media plan draft (internal).pdf", pdf, tinyPdf("Internal draft - demo"));
+  const media = (parent: string, file: string, name: string, type: string) => {
+    const body = read(file);
+    if (body) d.addFile(parent, name, type, body);
+  };
+  media(hInternal.id, "harbourline-spring-offer.jpg", "Spring offer - square final.jpg", "image/jpeg");
+  media(hInternal.id, "harbourline-spring-story.jpg", "Spring offer - story final.jpg", "image/jpeg");
+  media(hInternal.id, "harbourline-testimonial.mp4", "Maria testimonial - cut 2.mp4", "video/mp4");
   d.addFile(h.shared, "Q1 campaign plan.pdf", pdf, tinyPdf("Harbourline Q1 campaign plan - demo"));
   d.addFile(h.shared, "Monthly report - November.pdf", pdf, tinyPdf("November report - demo"));
   const hReports = d.addFolder(h.shared, "Reports");
@@ -72,6 +83,8 @@ export function seedDemoDrive(d: ReturnType<typeof memoryDrive>) {
   d.addFolder(e.root, SUBFOLDERS.approved, e.approved);
   const eRaw = d.addFolder(e.root, "Raw footage");
   d.addFile(eRaw.id, "Taproom shoot notes.pdf", pdf, tinyPdf("Shoot notes - demo"));
+  media(eRaw.id, "escarpment-harvest-1.jpg", "Harvest Ale - still 1.jpg", "image/jpeg");
+  media(eRaw.id, "escarpment-taproom-reel.mp4", "Taproom reel - rough cut.mp4", "video/mp4");
   d.addFile(e.shared, "Content calendar - January.pdf", pdf, tinyPdf("Escarpment content calendar - demo"));
   d.addFile(e.inbox, "Harvest Ale label art.pdf", pdf, tinyPdf("Label art - demo"));
 

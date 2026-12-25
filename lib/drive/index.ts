@@ -1,7 +1,9 @@
 // Picks the Drive connection from env:
 //   GOOGLE_SERVICE_ACCOUNT_KEY  → the real Boldly Shared Drive (service account)
-//   DRIVE_DRIVER=memory          → in-memory demo Drive (local/preview only)
+//   DRIVE_DRIVER=memory          → in-memory demo Drive (local dev; never production)
 //   neither                      → not connected; the Files module says so.
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { googleDriver, parseServiceAccountKey } from "./google";
 import { memoryDrive } from "./memory";
 import { seedDemoDrive } from "./demo";
@@ -19,7 +21,13 @@ export function getDrive(): DriveDriver | null {
     if (key) cached = googleDriver(parseServiceAccountKey(key));
     else if (process.env.DRIVE_DRIVER === "memory" && process.env.VERCEL_ENV !== "production") {
       const mem = memoryDrive();
-      seedDemoDrive(mem);
+      seedDemoDrive(mem, (name) => {
+        try {
+          return new Uint8Array(readFileSync(path.join(process.cwd(), "public", "demo-media", name)));
+        } catch {
+          return null;
+        }
+      });
       cached = mem;
     } else cached = null;
   }

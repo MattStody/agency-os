@@ -10,7 +10,7 @@ type Entry = DriveItem & { body?: Uint8Array };
 export function memoryDrive(): DriveDriver & {
   items: Map<string, Entry>;
   addFolder(parentId: string | null, name: string, id?: string): DriveItem;
-  addFile(parentId: string, name: string, mimeType: string, text: string, id?: string): DriveItem;
+  addFile(parentId: string, name: string, mimeType: string, content: string | Uint8Array, id?: string): DriveItem;
 } {
   const items = new Map<string, Entry>();
   let clock = Date.parse("2026-12-01T15:00:00Z");
@@ -36,8 +36,8 @@ export function memoryDrive(): DriveDriver & {
     addFolder(parentId: string | null, name: string, id?: string) {
       return strip(put({ id, name, mimeType: FOLDER_MIME, isFolder: true, size: null, parents: parentId ? [parentId] : [] }));
     },
-    addFile(parentId: string, name: string, mimeType: string, text: string, id?: string) {
-      const body = new TextEncoder().encode(text);
+    addFile(parentId: string, name: string, mimeType: string, content: string | Uint8Array, id?: string) {
+      const body = typeof content === "string" ? new TextEncoder().encode(content) : content;
       return strip(put({ id, name, mimeType, isFolder: false, size: body.byteLength, parents: [parentId], body }));
     },
     async getItem(id: string) {
