@@ -22,16 +22,16 @@ export function sourceKey(s: DeliverySource): string {
   return s.kind === "approval_version" ? `approval_version:${s.versionId}` : `ad_variant:${s.reviewId}:${s.variantId}:${s.mediaKey}`;
 }
 
-/** Records an approved final for delivery, if the client has a linked Drive folder. Idempotent. */
+/** Records an approved final for delivery, if the client has a linked Drive folder. Idempotent per source. */
 export async function queueDelivery(tx: Db, access: Access, clientId: string, source: DeliverySource, label: string): Promise<boolean> {
   const [link] = await tx.select({ id: clientDriveFolders.clientId }).from(clientDriveFolders).where(eq(clientDriveFolders.clientId, clientId));
   if (!link) return false;
-  const rows = await tx
+  // No RETURNING: clients may queue a delivery (by approving) but can't read the queue.
+  await tx
     .insert(driveDeliveries)
     .values({ clientId, sourceKey: sourceKey(source), label: label.slice(0, 200), createdBy: access.userId })
-    .onConflictDoNothing({ target: driveDeliveries.sourceKey })
-    .returning({ id: driveDeliveries.id });
-  return rows.length > 0;
+    .onConflictDoNothing({ target: driveDeliveries.sourceKey });
+  return true;
 }
 
 export interface DriveDeliveryResult {

@@ -49,8 +49,10 @@ create policy client_drive_folders_write on client_drive_folders for all
   with check (app.is_internal() and app.can_access_client(client_id));
 
 alter table drive_deliveries enable row level security;
+-- Staff see their clients' queue. Anyone sees rows they queued themselves: INSERT ... ON
+-- CONFLICT DO NOTHING needs the new row to pass a SELECT policy.
 create policy drive_deliveries_select on drive_deliveries for select
-  using (app.is_internal() and app.can_access_client(client_id));
+  using (app.can_access_client(client_id) and (app.is_internal() or created_by = app.current_user_id()));
 create policy drive_deliveries_insert on drive_deliveries for insert
   with check (app.can_access_client(client_id) and created_by = app.current_user_id() and status = 'pending');
 
