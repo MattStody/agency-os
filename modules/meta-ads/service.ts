@@ -3,6 +3,7 @@
 import { randomUUID } from "node:crypto";
 import { and, asc, desc, eq, inArray, ne, sql, type SQL } from "drizzle-orm";
 import { logActivity } from "@/lib/activity";
+import { queueDelivery } from "@/modules/files/delivery";
 import { clientContacts, clients, memberships, users } from "@/lib/db/schema";
 import { withAccess } from "@/lib/db/scoped";
 import type { Db } from "@/lib/db/types";
@@ -711,6 +712,15 @@ export async function decideVariant(
       note: data.note || null,
       onBehalfOf,
     });
+    if (data.decision === "approved" && variant.media) {
+      await queueDelivery(
+        tx,
+        access,
+        clientId,
+        { kind: "ad_variant", reviewId, variantId, mediaKey: variant.media.key },
+        `${review.publishedSnapshot!.title} - ${variant.name}`
+      );
+    }
     const who = onBehalfOf ?? access.name ?? access.email;
     const verb = data.decision === "approved" ? "approved" : "requested changes to";
     await notify(tx, access, {

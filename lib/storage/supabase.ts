@@ -29,6 +29,11 @@ export function supabaseDriver(url: string, serviceKey: string, bucket: string):
       if (error || !data) return null;
       return { size: Number(data.size ?? data.metadata?.size ?? 0) };
     },
+    async get(key) {
+      const { data, error } = await b().download(key);
+      if (error || !data) throw new Error(`Download failed for ${key}: ${error?.message}`);
+      return new Uint8Array(await data.arrayBuffer());
+    },
     async put(key, body, contentType) {
       const { error } = await b().upload(key, body, { contentType, upsert: true });
       if (error) throw new Error(`Upload failed for ${key}: ${error.message}`);

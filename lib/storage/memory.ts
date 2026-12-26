@@ -16,6 +16,11 @@ export function memoryDriver(): StorageDriver & { objects: Map<string, { body: U
       const o = objects.get(key);
       return o ? { size: o.body.byteLength } : null;
     },
+    async get(key) {
+      const o = objects.get(key);
+      if (!o) throw new Error(`Not found: ${key}`);
+      return o.body;
+    },
     async put(key, body, contentType) {
       objects.set(key, { body, contentType });
     },

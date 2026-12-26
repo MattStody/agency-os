@@ -2,6 +2,7 @@ import { ArrowLeft, Link2 } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AssetUploader } from "@/components/approvals/asset-uploader";
+import { ApprovalDrivePicker } from "@/components/files/approval-drive-picker";
 import { ClipPreview } from "@/components/approvals/clip-preview";
 import { CommentThread } from "@/components/approvals/comment-thread";
 import { DecisionForm, NewVersionForm, SendForm } from "@/components/approvals/decision-panel";
@@ -19,6 +20,7 @@ import { requireClient } from "@/lib/shell";
 import { cn } from "@/lib/utils";
 import * as act from "@/modules/approvals/actions";
 import { getItemDetail } from "@/modules/approvals/service";
+import { canImportFromDrive } from "@/modules/files/service";
 
 export const metadata = { title: "Approval" };
 
@@ -43,6 +45,7 @@ export default async function ApprovalItemPage({
   const shown = d.versions.find((v) => String(v.versionNo) === searchParams.v) ?? current;
   const viewingOld = shown.id !== current.id;
   const manage = can(access, "approvals.manage");
+  const driveImport = manage && d.item.status === "draft" && (await canImportFromDrive(getDb(), access, client.id));
   const internal = access.isInternal;
   const open = ["draft", "pending", "changes_requested"].includes(item.status);
   const bind = <A extends unknown[], R>(fn: (cid: string, slug: string, iid: string, ...a: A) => R) =>
@@ -158,7 +161,15 @@ export default async function ApprovalItemPage({
 
           {manage && item.status === "draft" && !viewingOld && (
             <div className="mt-6">
-              <SectionTitle>Files for version {current.versionNo}</SectionTitle>
+              <SectionTitle
+                action={
+                  driveImport && (
+                    <ApprovalDrivePicker clientId={client.id} itemId={item.id} register={act.registerAssetAction.bind(null, client.id, client.slug, item.id)} />
+                  )
+                }
+              >
+                Files for version {current.versionNo}
+              </SectionTitle>
               <AssetUploader
                 accept={item.type === "clip" ? "video/mp4,video/quicktime,video/webm,image/jpeg,image/png,image/webp" : "image/jpeg,image/png,image/webp,image/gif,video/mp4,video/quicktime,video/webm"}
                 assets={current.assets}

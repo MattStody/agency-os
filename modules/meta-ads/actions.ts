@@ -7,6 +7,7 @@ import { toActionError, type ActionState } from "@/lib/actions";
 import { requireAccess } from "@/lib/auth/session";
 import { getDb } from "@/lib/db/client";
 import { flushEmailsSoon } from "@/lib/notifications/deliver";
+import { flushDeliveriesSoon } from "@/modules/files/delivery";
 import type { UploadTarget } from "@/lib/storage/types";
 import type { MetaExportSettings } from "./meta";
 import * as svc from "./service";
@@ -104,7 +105,10 @@ export async function archiveAction(clientId: string, slug: string, reviewId: st
 
 export async function decideAction(clientId: string, slug: string, reviewId: string, variantId: string, input: DecisionInput) {
   const res = await run(async () => svc.decideVariant(getDb(), await requireAccess(), clientId, reviewId, variantId, input));
-  if (res.ok) await flushEmailsSoon(getDb());
+  if (res.ok) {
+    await flushEmailsSoon(getDb());
+    await flushDeliveriesSoon(getDb());
+  }
   revalidate(slug, reviewId);
   return res;
 }

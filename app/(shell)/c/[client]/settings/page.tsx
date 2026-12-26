@@ -2,7 +2,10 @@ import { notFound } from "next/navigation";
 import { ChannelsEditor } from "@/components/core/channels-editor";
 import { ClientForm } from "@/components/core/client-form";
 import { ContactsEditor } from "@/components/core/contacts-editor";
+import { LinkFolderForm } from "@/components/files/link-folder-form";
+import { ActionButton } from "@/components/forms/action-button";
 import { PageHeader } from "@/components/shell/page-header";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { getDb } from "@/lib/db/client";
 import { can } from "@/lib/permissions";
@@ -16,6 +19,8 @@ import {
   updateContactAction,
 } from "@/modules/core/actions";
 import { getClientDetail } from "@/modules/core/service";
+import { linkFolderAction, unlinkFolderAction } from "@/modules/files/actions";
+import { getDriveSettings } from "@/modules/files/service";
 import { inviteContactAction } from "@/modules/portal/actions";
 import { portalEmailsForClient } from "@/modules/portal/service";
 
@@ -34,6 +39,7 @@ export default async function ClientSettingsPage({
   const canInvite = can(access, "portal.manage");
   const portalEmails = canInvite ? await portalEmailsForClient(getDb(), access, client.id) : [];
   const id = client.id;
+  const drive = can(access, "files.manage") ? await getDriveSettings(getDb(), access, id) : null;
 
   return (
     <>
@@ -95,6 +101,62 @@ export default async function ClientSettingsPage({
             />
           </CardContent>
         </Card>
+
+        {drive && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Google Drive</CardTitle>
+              <CardDescription>
+                The client&rsquo;s folder in the Boldly Shared Drive, shown on their Files page. Approved finals are copied to its Approved folder.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              {!drive.connected ? (
+                <p className="text-sm text-muted-foreground">
+                  Drive isn&rsquo;t connected yet. An admin needs to add GOOGLE_SERVICE_ACCOUNT_KEY (see docs/GOOGLE_DRIVE.md).
+                </p>
+              ) : (
+                <>
+                  {drive.link && (
+                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-3">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-ink">{drive.link.rootName}</p>
+                        <p className={drive.link.missing ? "text-xs text-danger-ink" : "text-xs text-muted-foreground"}>
+                          {drive.link.missing
+                            ? "Boldly OS can't reach this folder any more. Check it wasn't moved out of the Shared Drive, or link it again."
+                            : `Linked ${drive.link.linkedAt.toLocaleDateString("en-CA", { month: "short", day: "numeric", year: "numeric" })}`}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        {drive.link.rootUrl && (
+                          <Button asChild variant="ghost" size="sm">
+                            <a href={drive.link.rootUrl} target="_blank" rel="noreferrer">
+                              Open in Drive
+                            </a>
+                          </Button>
+                        )}
+                        <ActionButton
+                          variant="ghost"
+                          size="sm"
+                          action={unlinkFolderAction.bind(null, id)}
+                          confirm="Unlink this folder? Nothing in Drive is deleted, but the client won't see their files until a folder is linked again."
+                        >
+                          Unlink
+                        </ActionButton>
+                      </div>
+                    </div>
+                  )}
+                  <LinkFolderForm action={linkFolderAction.bind(null, id)} current={drive.link?.rootName} />
+                  {drive.accountEmail && (
+                    <p className="text-xs text-muted-foreground">
+                      The Shared Drive must include <span className="font-medium text-ink">{drive.accountEmail}</span> as a Content manager.
+                    </p>
+                  )}
+                </>
+              )}
+            </CardContent>
+          </Card>
+        )}
       </div>
     </>
   );

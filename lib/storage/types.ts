@@ -16,7 +16,9 @@ export interface StorageDriver {
   signedUrl(key: string, expiresInS?: number): Promise<string>;
   /** Size in bytes if the object exists, else null. */
   stat(key: string): Promise<{ size: number } | null>;
-  /** Server-side write (seeds, tests). */
+  /** Server-side read (system jobs, e.g. copying approved finals to Drive). */
+  get(key: string): Promise<Uint8Array>;
+  /** Server-side write (seeds, tests, Drive imports). */
   put(key: string, body: Uint8Array, contentType: string): Promise<void>;
   remove(keys: string[]): Promise<void>;
 }
